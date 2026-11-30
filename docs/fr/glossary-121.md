@@ -28,6 +28,7 @@ Une liste des termes clés utilisés dans la plateforme 121.
 | **PSF** | Prestataire de services financiers - une entité qui fournit des services financiers, qui peuvent inclure des services de paiement numérique. Vous pourrez parfois trouver le terme anglais « SFP » dans les menus de l'application. |
 | **Budget** | Montant d'argent du programme qui sera versé aux personnes/ménages inclus. |
 | **Enregistrements** | Personnes ou ménages qui se sont enregistrés, inscrits à un programme. |
+| **Groupe d'accès** | Une partie des enregistrements (par exemple une région ou un district), basée sur les données d'enregistrement. Un membre de l'équipe ayant un groupe d'accès ne peut voir et mettre à jour que les enregistrements de ce groupe. |
 | **Importer** | Ajouter ou télécharger des données à partir d'un fichier Excel ou de formulaires d'entrevue, par ex. « importer les enregistrements ». |
 | **Exporter** | Télécharger le contenu de la plateforme 121. |
 | **Actions** | Indique quelque chose qu'un utilisateur peut faire qui affecte un ou plusieurs enregistrements, par exemple, envoyer un message, ajouter une note ou mettre à jour les informations. |

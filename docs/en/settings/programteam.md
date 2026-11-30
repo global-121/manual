@@ -4,13 +4,14 @@ hide:
   - toc
 ---
 
-The **Program Team** is found in each of your active programs under **Settings** - **Users**. You can set up a different team per program. This page explains four actions:
+The **Program Team** is found in each of your active programs under **Settings** - **Users**. You can set up a different team per program. This page explains these actions:
 
 - [View your program team](#view-your-program-team)
 - [Set up your program team](#set-up-your-program-team)
 - [Add a team member](#add-a-team-member)
 - [Remove a team member](#remove-a-team-member)
 - [Change assigned roles and permissions](#change-assigned-roles-and-permissions)
+- [Assign access groups](#assign-access-groups)
 
 !!! Important "Who can perform actions on this page ?"
     Program Admin and Program Team Manager can perform actions in this page. CVA Manager can view the program team. [Learn more about Roles & Permissions](../users/description-roles.md)
@@ -31,6 +32,7 @@ After creating the program, you must set up your program team.
 - Can't find the user? Their user account needs to be created and [added to the 121 platform first.](../users/add-users.md);
 - In the second field **Select role(s)**, you can now select and **assign one or more role(s)** from the dropdown;
 - If scope is enabled in your program, fill in **Assign scope\***. Leave it empty to give the user access to all registrations;
+- If access groups are set up in your program, select the user's [access group](#assign-access-groups). Leave the levels empty to give the user access to all registrations;
 - Click **Add to team**.
 
 ![Program Team](../assets/img/settings-programteampng.png)
@@ -49,6 +51,7 @@ After creating the program, you must set up your program team.
 - Select a user;
 - Select the assigned role(s);
 - If scope is enabled in your program, fill in **Assign scope\***. Leave it empty to give the user access to all registrations;
+- If access groups are set up in your program, select the user's [access group](#assign-access-groups). Leave the levels empty to give the user access to all registrations;
 - Click **Add to team**.
 
 !!! Info "Users who are already team members"
@@ -79,12 +82,37 @@ Team members should be removed from the program team if they no longer work with
 - Select **Edit**
 - In the **Select role(s)** field, **Select or deselect** the roles you want to assign to the user.
 - If scope is enabled in your program, update **Assign scope\*** if needed.
+- If access groups are set up in your program, update the [access group](#assign-access-groups) if needed.
 - Click **Save changes** to confirm.
 
 !!! Note
     You cannot change your own roles. Ask another Program Admin or Program Team Manager to do this.
 
 ![Edit User](../assets/img/settings-programteameditpng.png)
+
+---
+
+### Assign access groups
+
+Access groups limit the registrations a team member can see and update. They are based on registration data with fixed answer options, for example region and district. A program can have up to four levels, from the broadest to the narrowest. The 121 support team sets up the access group levels of your program. <!-- VERIFY: who sets up the access group levels (the portal tooltip says "Access groups are defined in the Registration data section of settings", but the portal has no screen for this in v26.11-2) -->
+
+When access groups are set up, the **Add user to team** and **Edit user** windows have an **Access group** section, with one field per level (**Level 1:**, **Level 2:**, ...).
+
+- Open the **Add user to team** or **Edit user** window, as described above;
+- Under **Access group**, select an option for **Level 1:**;
+- Optionally, select an option for the next level. You can only select a level after you have selected the level above it;
+- Click **Add to team** or **Save changes**.
+
+A level that you leave empty means "All": the user has access to everything in the level above. For example, if you select Region A and leave the district level empty, the user has access to every district in Region A. If you leave all levels empty, the user has access to all registrations.
+
+The program team table shows the access group of each team member in the **Access group** column. Team members with access to all registrations show **All**.
+
+Users with an access group only see and update the registrations of their access group. The registration profile shows the **Access group** of each registration. On the **Files** tab of the Monitoring page, these users only see the files uploaded by users of their own access group or of a narrower one within it.
+
+!!! Important "Rules for access groups"
+    - Users with the Admin role always have access to all registrations. Their access group cannot be changed.
+    - You cannot change your own access group. Ask another Program Admin or Program Team Manager to do this.
+    - Approvers approve payments for the whole program, so they cannot have an access group. See [Payment approval](./payment-approval.md).
 
 ---
 
