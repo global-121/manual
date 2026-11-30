@@ -7,7 +7,7 @@ hide:
 L'audit trail peut être effectué dans 121 pour les rapports financiers et l'aperçu des changements de données à un niveau général ou individuel. La page Paiements de votre programme affichera des informations sur tous les versements ou tours de paiement effectués. Si aucun paiement n'a été effectué, aucun détail n'apparaîtra. Cependant, si certains versements sont déjà en cours, vous verrez chaque versement individuel.
 
 !!! Important "Qui peut effectuer des actions sur cette page ?"
-    Seul le responsable financier peut télécharger le **Rapport de paiements** d'un paiement. Les utilisateurs qui peuvent voir la page Paiements peuvent aussi consulter le **Journal des paiements** de chaque paiement. Les exports de la page Paiements elle-même nécessitent des autorisations supplémentaires ; voir les remarques ci-dessous. [En savoir plus sur Utilisateurs et rôles](../users/description-roles.md)
+    Seul le responsable financier peut télécharger le **Rapport de paiements** d'un paiement et exporter tous les paiements depuis la page Paiements. Les utilisateurs qui peuvent voir la page Paiements peuvent aussi consulter le **Journal des paiements** de chaque paiement. Les autres exports de la page Paiements nécessitent des autorisations supplémentaires ; voir les remarques ci-dessous. [En savoir plus sur Utilisateurs et rôles](../users/description-roles.md)
 
 ## Télécharger le rapport financier général
 
@@ -21,9 +21,7 @@ Pour exporter un rapport financier général :
   Le fichier sera exporté dans le dossier de téléchargement en tant que fichier Excel.
 
 !!! Important "Qui voit le bouton Exporter sur la page Paiements ?"
-    Le bouton **Exporter** de la page Paiements ne s'affiche que pour les utilisateurs qui ont à la fois l'autorisation d'exporter les données d'enregistrement avec des données personnelles et l'autorisation d'exporter les données de paiement. L'option **Paiements** nécessite aussi au moins un paiement dans le programme.
-
-    Aucun des rôles standard n'a ces deux autorisations : le responsable CVA peut exporter les données d'enregistrement et le responsable financier peut exporter les données de paiement. Avec les rôles standard, vous ne verrez donc pas **Exporter** > **Paiements**. Un responsable financier peut télécharger les données de chaque paiement avec le **Rapport de paiements** (voir ci-dessous).
+    Le bouton **Exporter** de la page Paiements ne s'affiche que pour les utilisateurs qui peuvent utiliser au moins une de ses options. L'option **Paiements** nécessite l'autorisation d'exporter les données de paiement, que le responsable financier possède. Elle nécessite aussi au moins un paiement dans le programme.
 
 !!! Info "CONSEILS : Téléchargez uniquement les fichiers Excel si nécessaire et supprimez-les après exportation / utilisation"
     Les fichiers Excel ne doivent être téléchargés que si nécessaire pour assurer la sécurité des données personnelles. Après utilisation, les fichiers Excel doivent être supprimés de votre ordinateur pour maintenir les données personnelles sécurisées et prévenir les erreurs utilisant les anciens fichiers. De cette façon, vous aurez toujours les dernières données mises à jour dans 121.
@@ -61,7 +59,7 @@ Pour télécharger l'un de ces fichiers :
 4. Cliquez sur **Continuer**
 
 !!! Note "Autorisations pour ces exports"
-    Chacune de ces options nécessite sa propre autorisation d'export, qu'aucun des rôles standard n'a. L'équipe de soutien 121 peut l'ajouter à un rôle. Comme ces options se trouvent dans le même menu **Exporter**, vous avez aussi besoin des autorisations du bouton **Exporter** décrites ci-dessus.
+    Chacune de ces options nécessite sa propre autorisation d'export, qu'aucun des rôles standard n'a. L'équipe de soutien 121 peut l'ajouter à un rôle.
 
 ---
 
@@ -91,7 +89,7 @@ Des informations de paiement détaillées peuvent être trouvées dans chaque ve
 | Catégorie | Description |
 | ---- | ---- |
 | **Modification des données** | Le journal affichera **Modifications des données** suivi du nom de la valeur ou du champ qui a été édité, le **ancien statut** et le **nouveau statut**, ainsi que le compte d'utilisateur 121 effectuant la modification. |
-| **Transaction** | Le journal affichera la **date et l'heure du paiement**, le **statut du paiement** (réussi, approuvé, en attente d'approbation, échoué) et le compte d'utilisateur 121 exécutant le paiement. Dans la liste déroulante, la date de transaction, les détails de l'approbateur, la valeur de transfert et le nom du PSF seront indiqués. Pour les bons Albert Heijn, la liste déroulante affiche aussi le **Solde actuel** du bon, avec un bouton **Voir le bon d’achat**. Cliquez dessus pour voir le bon, puis cliquez sur **Télécharger** ou **Imprimer le bon d’achat**. |
+| **Transaction** | Le journal affichera la **date et l'heure du paiement**, le **statut du paiement** (réussi, approuvé, en attente d'approbation, échoué) et le compte d'utilisateur 121 exécutant le paiement. Dans la liste déroulante, la date de transaction, les détails de l'approbateur, la valeur de transfert et le nom du PSF seront indiqués. Pour les bons Albert Heijn, la liste déroulante affiche aussi le **Solde actuel** du bon. Les utilisateurs qui ont l'autorisation de voir les bons voient aussi un bouton **Voir le bon d’achat** : cliquez dessus pour voir le bon, puis cliquez sur **Télécharger** ou **Imprimer le bon d’achat**. Aucun des rôles standard n'a cette autorisation ; contactez l'équipe de soutien 121 si vous en avez besoin. |
 | **Message** | Le journal affichera le **titre du modèle de message**, la date d'envoi, le statut d'envoi, le contenu du message et le compte d'utilisateur 121 effectuant l'action. |
 | **Mise à jour du statut** | Le journal affichera la **mise à jour du statut**, la date et l'heure, le **ancien** et le **nouveau statut** et le compte d'utilisateur 121 effectuant la mise à jour du statut. |
 | **Notes** | Le journal affichera l'historique des **notes**, la date et l'heure, le contenu et le compte d'utilisateur 121 ajoutant les notes au profil d'enregistrement. Une note peut être ajoutée manuellement en cliquant sur **Actions**, puis **Ajouter une note** (côté droit). |

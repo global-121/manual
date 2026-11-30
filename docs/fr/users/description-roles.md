@@ -43,7 +43,7 @@ Lorsque vous ajoutez un utilisateur à l'équipe de votre programme, vous choisi
 | **Lecteur** | Only view data, including Personally Identifiable Information | Peut uniquement consulter (y compris les données personnelles) et ne peut effectuer aucune action. |
 | **Lecteur sans données personnelles** | Only view data, not including Personally Identifiable Information | Peut uniquement consulter, sans les données personnelles, et ne peut effectuer aucune action. |
 | **Approbateur** | Approve payments | Consulte les enregistrements et les paiements et exporte les instructions de paiement. Destiné aux utilisateurs qui approuvent les paiements. |
-| **Responsable de l'équipe du programme** | Program Team Manager | Gère l'équipe du programme et attribue les rôles. Consulte les enregistrements (sans données personnelles) et les paiements. |
+| **Responsable de l'équipe du programme** | Program Team Manager | Gère l'équipe du programme et attribue les rôles et les groupes d'accès. Consulte les enregistrements (sans données personnelles) et les paiements. |
 
 Votre plateforme 121 dispose aussi de deux rôles techniques pour l'intégration Kobo : **Only CREATE registrations** et **Only UPDATE registrations**. Ils sont utilisés par les comptes qui connectent Kobo à 121. Ne les attribuez pas aux personnes de votre équipe. Les rôles standard et leurs permissions sont les mêmes dans chaque plateforme 121 et ne peuvent pas être modifiés. Votre organisation peut aussi avoir d'autres rôles configurés sur demande. Si vous avez des questions sur la configuration des rôles et des permissions dans votre plateforme 121, contactez l'équipe d'assistance 121. Dans vos programmes, vous verrez également l'équipe 121 ajoutée avec le rôle Admin. Ce rôle nous permet de fournir l'assistance nécessaire. Nous n'apportons jamais de modifications à votre programme sans votre autorisation explicite.
 
@@ -57,7 +57,7 @@ Votre plateforme 121 dispose aussi de deux rôles techniques pour l'intégration
 | Lier le formulaire Kobo, modifier les questions d'enregistrement et les champs de dédoublonnage | :octicons-check-circle-fill-24:{.yes} | | | | | |
 | Configurer le nom complet des enregistrements | :octicons-check-circle-fill-24:{.yes} | :octicons-check-circle-fill-24:{.yes} | | | | |
 | Consulter l'équipe du programme | :octicons-check-circle-fill-24:{.yes} | :octicons-check-circle-fill-24:{.yes} | | | | |
-| Gérer l'équipe du programme et attribuer les rôles | :octicons-check-circle-fill-24:{.yes} | | | | | |
+| Gérer l'équipe du programme et attribuer les rôles et les groupes d'accès | :octicons-check-circle-fill-24:{.yes} | | | | | |
 | Configurer l'approbation des paiements | :octicons-check-circle-fill-24:{.yes} | | | | | |
 | Aperçu de la liste d'enregistrement | :octicons-check-circle-fill-24:{.yes} | :octicons-check-circle-fill-24:{.yes} | :octicons-check-circle-fill-24:{.yes} | :octicons-check-circle-fill-24:{.yes} | :octicons-check-circle-fill-24:{.yes} | :octicons-check-circle-fill-24:{.yes} |
 | Importer une liste d'enregistrement (via Excel) | | :octicons-check-circle-fill-24:{.yes} | :octicons-check-circle-fill-24:{.yes} | | | |
@@ -83,11 +83,13 @@ Votre plateforme 121 dispose aussi de deux rôles techniques pour l'intégration
 | Importer la réconciliation des paiements (fonction d'export-import manuel du PSF) | | | | :octicons-check-circle-fill-24:{.yes} | | |
 | Exporter les rapports sur les enregistrements (liste complète) | | :octicons-check-circle-fill-24:{.yes} | | | | |
 | Exporter les rapports sur les modifications de statut et de données | | :octicons-check-circle-fill-24:{.yes} | | | | |
-| Exporter le rapport de paiement d'un paiement⁴ | | | | :octicons-check-circle-fill-24:{.yes} | | |
+| Exporter le rapport de paiement d'un paiement | | | | :octicons-check-circle-fill-24:{.yes} | | |
+| Exporter tous les paiements depuis la page Paiements (**Exporter** > **Paiements**) | | | | :octicons-check-circle-fill-24:{.yes} | | |
 | Mettre en pause des cartes de débit (programmes Intersolve Visa) | | :octicons-check-circle-fill-24:{.yes} | :octicons-check-circle-fill-24:{.yes} | :octicons-check-circle-fill-24:{.yes} | :octicons-check-circle-fill-24:{.yes} | |
 | Lier, remplacer, fermer ou commander des cartes de débit (programmes Intersolve Visa)² | | | | | | |
 | Réactiver des cartes de débit (programmes Intersolve Visa) | | :octicons-check-circle-fill-24:{.yes} | | :octicons-check-circle-fill-24:{.yes} | :octicons-check-circle-fill-24:{.yes} | |
 | Exporter l'utilisation des cartes de débit, les cartes de débit remboursées ou les bons d'achat non utilisés² | | | | | | |
+| Voir, télécharger ou imprimer les bons d'achat Albert Heijn² | | | | | | |
 | Télécharger des fichiers | :octicons-check-circle-fill-24:{.yes} | :octicons-check-circle-fill-24:{.yes} | | :octicons-check-circle-fill-24:{.yes} | | |
 | Renommer ou supprimer des fichiers | :octicons-check-circle-fill-24:{.yes} | :octicons-check-circle-fill-24:{.yes} | | | | |
 | Afficher la page de surveillance | :octicons-check-circle-fill-24:{.yes} | :octicons-check-circle-fill-24:{.yes} | :octicons-check-circle-fill-24:{.yes} | :octicons-check-circle-fill-24:{.yes} | :octicons-check-circle-fill-24:{.yes} | :octicons-check-circle-fill-24:{.yes} |
@@ -102,14 +104,12 @@ Votre plateforme 121 dispose aussi de deux rôles techniques pour l'intégration
 
 ³ L'approbation des paiements ne dépend pas du rôle. Seuls les membres de l'équipe définis comme approbateurs sur la page [Approbation des paiements](../settings/payment-approval.md) peuvent approuver un paiement.
 
-⁴ Le rapport de paiement s'exporte depuis la page d'un paiement. L'export de tous les paiements en une fois depuis la page Paiements (**Exporter** > **Paiements**) nécessite deux permissions d'export qu'aucun rôle standard ne possède ensemble. Contactez l'équipe d'assistance 121 si vous avez besoin de cet export.
-
 Les rôles **Lecteur sans données personnelles**, **Approbateur** et **Responsable de l'équipe du programme** ne figurent pas dans le tableau ci-dessus. Ils ont moins de permissions :
 
 - Les trois peuvent consulter la liste d'enregistrement, la page Paiements et la page de surveillance.
 - Le **Lecteur sans données personnelles** ne peut pas voir les données personnelles. Dans le journal d'activité, il ne voit que les transactions et les messages.
 - L'**Approbateur** peut voir les données personnelles et exporter la liste des instructions de paiement (fonction d'export-import manuel du PSF). Pour approuver des paiements, l'utilisateur doit aussi être défini comme approbateur sur la page [Approbation des paiements](../settings/payment-approval.md).
-- Le **Responsable de l'équipe du programme** peut consulter et gérer l'équipe du programme et attribuer les rôles. Il ne peut pas voir les données personnelles.
+- Le **Responsable de l'équipe du programme** peut consulter et gérer l'équipe du programme et attribuer les rôles et les groupes d'accès. Il ne peut pas voir les données personnelles.
 
 ---
 

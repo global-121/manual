@@ -43,7 +43,7 @@ When you add a user to your program team, you choose their role(s) in the **Sele
 | **View** | Only view data, including Personally Identifiable Information | Allowed to view only (including personal data) and cannot perform actions. |
 | **View without PII** | Only view data, not including Personally Identifiable Information | Allowed to view only, without personal data, and cannot perform actions. |
 | **Approver** | Approve payments | Views registrations and payments and exports payment instructions. Meant for users who approve payments. |
-| **Program Team Manager** | Program Team Manager | Manages the program team and assigns roles. Views registrations (without personal data) and payments. |
+| **Program Team Manager** | Program Team Manager | Manages the program team and assigns roles and access groups. Views registrations (without personal data) and payments. |
 
 Your 121 platform also has two technical roles for the Kobo integration: **Only CREATE registrations** and **Only UPDATE registrations**. They are used by the accounts that connect Kobo to 121. Do not assign them to people in your team. The standard roles and their permissions are the same in every 121 platform and cannot be changed. Your organisation may also have other roles set up on request. If you have any questions about the set up of the roles and permissions in your 121 platform, reach out to the 121 support team. In your programs, you see also the 121 team added with the Admin role. This role allows us to provide the required support. We never make changes to your program without explicit permission.
 
@@ -57,7 +57,7 @@ Your 121 platform also has two technical roles for the Kobo integration: **Only 
 | Link the Kobo form, edit registration questions and de-duplication fields | :octicons-check-circle-fill-24:{.yes} | | | | | |
 | Set up the full name of registrations | :octicons-check-circle-fill-24:{.yes} | :octicons-check-circle-fill-24:{.yes} | | | | |
 | View program team | :octicons-check-circle-fill-24:{.yes} | :octicons-check-circle-fill-24:{.yes} | | | | |
-| Manage program team and assign roles | :octicons-check-circle-fill-24:{.yes} | | | | | |
+| Manage program team and assign roles and access groups | :octicons-check-circle-fill-24:{.yes} | | | | | |
 | Set up payment approval | :octicons-check-circle-fill-24:{.yes} | | | | | |
 | Overview registration list | :octicons-check-circle-fill-24:{.yes} | :octicons-check-circle-fill-24:{.yes} | :octicons-check-circle-fill-24:{.yes} | :octicons-check-circle-fill-24:{.yes} | :octicons-check-circle-fill-24:{.yes} | :octicons-check-circle-fill-24:{.yes} |
 | Import registration list (via Excel) | | :octicons-check-circle-fill-24:{.yes} | :octicons-check-circle-fill-24:{.yes} | | | |
@@ -83,11 +83,13 @@ Your 121 platform also has two technical roles for the Kobo integration: **Only 
 | Import payment reconciliation (manual FSP export-import) | | | | :octicons-check-circle-fill-24:{.yes} | | |
 | Export reporting on registration (full list) | | :octicons-check-circle-fill-24:{.yes} | | | | |
 | Export reporting on status and data changes | | :octicons-check-circle-fill-24:{.yes} | | | | |
-| Export the payment report of a payment⁴ | | | | :octicons-check-circle-fill-24:{.yes} | | |
+| Export the payment report of a payment | | | | :octicons-check-circle-fill-24:{.yes} | | |
+| Export all payments from the Payments page (**Export** > **Payments**) | | | | :octicons-check-circle-fill-24:{.yes} | | |
 | Pause debit cards (Intersolve Visa programs) | | :octicons-check-circle-fill-24:{.yes} | :octicons-check-circle-fill-24:{.yes} | :octicons-check-circle-fill-24:{.yes} | :octicons-check-circle-fill-24:{.yes} | |
 | Link, replace, close or order debit cards (Intersolve Visa programs)² | | | | | | |
 | Unpause debit cards (Intersolve Visa programs) | | :octicons-check-circle-fill-24:{.yes} | | :octicons-check-circle-fill-24:{.yes} | :octicons-check-circle-fill-24:{.yes} | |
 | Export debit card usage, refunded debit cards or unused vouchers² | | | | | | |
+| View, download or print Albert Heijn vouchers² | | | | | | |
 | Upload files | :octicons-check-circle-fill-24:{.yes} | :octicons-check-circle-fill-24:{.yes} | | :octicons-check-circle-fill-24:{.yes} | | |
 | Rename or delete files | :octicons-check-circle-fill-24:{.yes} | :octicons-check-circle-fill-24:{.yes} | | | | |
 | View Monitoring page | :octicons-check-circle-fill-24:{.yes} | :octicons-check-circle-fill-24:{.yes} | :octicons-check-circle-fill-24:{.yes} | :octicons-check-circle-fill-24:{.yes} | :octicons-check-circle-fill-24:{.yes} | :octicons-check-circle-fill-24:{.yes} |
@@ -102,14 +104,12 @@ Your 121 platform also has two technical roles for the Kobo integration: **Only 
 
 ³ Approving payments does not depend on the role. Only the team members set as approvers on the [Payment approval](../settings/payment-approval.md) page can approve a payment.
 
-⁴ The payment report is exported from the page of a single payment. Exporting all payments at once from the Payments page (**Export** > **Payments**) needs two export permissions that no standard role has together. Contact the 121 support team if you need this export.
-
 The **View without PII**, **Approver** and **Program Team Manager** roles are not in the table above. They have fewer permissions:
 
 - All three can view the registration list, the Payments page and the Monitoring page.
 - **View without PII** cannot see personal data. In the activity log, it only sees transactions and messages.
 - **Approver** can see personal data and export the FSP payment list (manual FSP export-import function). To approve payments, the user must also be set as an approver on the [Payment approval](../settings/payment-approval.md) page.
-- **Program Team Manager** can view and manage the program team and assign roles. It cannot see personal data.
+- **Program Team Manager** can view and manage the program team and assign roles and access groups. It cannot see personal data.
 
 ---
 
