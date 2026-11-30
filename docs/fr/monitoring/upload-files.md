@@ -31,7 +31,7 @@ La **page Suivi** permet aux utilisateurs de télécharger des pièces jointes o
 
 ![Informations de téléchargement de fichiers](../assets/img/UploadFilesInfo.png)
 
-*Seuls l'administrateur du programme, le responsable CVA et le responsable financier peuvent télécharger des fichiers. Les fichiers ne sont pas visibles par les utilisateurs ayant le rôle Lecteur sans données personnelles, Approbateur ou Responsable de l'équipe du programme. Les utilisateurs disposant d'une portée définie ne peuvent accéder qu'aux fichiers relevant de leur portée. Par exemple, les documents pertinents pour une antenne ne sont pas accessibles aux utilisateurs ayant une portée pour une autre antenne.*
+*Seuls l'administrateur du programme, le responsable CVA et le responsable financier peuvent télécharger des fichiers. Les fichiers ne sont pas visibles par les utilisateurs ayant le rôle Lecteur sans données personnelles, Approbateur ou Responsable de l'équipe du programme. Les utilisateurs disposant d'une portée définie ne peuvent accéder qu'aux fichiers relevant de leur portée. Par exemple, les documents pertinents pour une antenne ne sont pas accessibles aux utilisateurs ayant une portée pour une autre antenne. Les utilisateurs ayant un [groupe d'accès](../settings/programteam.md#attribuer-des-groupes-dacc%C3%A8s) ne voient que les fichiers téléchargés par des utilisateurs de leur propre groupe d'accès ou d'un groupe plus restreint au sein de celui-ci. Les fichiers téléchargés par des utilisateurs ayant accès à tous les enregistrements ne sont visibles que par les utilisateurs ayant accès à tous les enregistrements.*
 
 Pour afficher un fichier :
 
