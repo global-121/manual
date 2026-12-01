@@ -44,6 +44,11 @@ def _attr(name: str, label: str, type_: str = "text", **extra) -> dict:
     }
 
 
+# Access groups are based on dropdown fields; the demo program has one level: village.
+VILLAGE_OPTIONS = [{"option": v, "label": {"en": v}} for v in ("Molinos", "Sarville")]
+ACCESS_GROUP_LEVELS = ["village"]
+
+
 PROGRAM = {
     "location": "Netherlands",
     "ngo": PROGRAM_NGO,
@@ -78,7 +83,13 @@ PROGRAM = {
             showInPeopleAffectedTable=True,
             duplicateCheck=True,
         ),
-        _attr("village", "village", showInPeopleAffectedTable=True),
+        _attr(
+            "village",
+            "village",
+            "dropdown",
+            options=VILLAGE_OPTIONS,
+            showInPeopleAffectedTable=True,
+        ),
         _attr("idNumber", "idNumber", showInPeopleAffectedTable=True),
     ],
 }
@@ -130,6 +141,8 @@ STATUS_PATH = {
 
 # Extra team member: a 2nd eligible approver and a user to edit (you cannot edit your own roles).
 TEAM_MEMBER = ("cva-officer@example.org", "cva-officer")
+# Team member with an access group. Approvers cannot have one, so this is not TEAM_MEMBER.
+ACCESS_GROUP_MEMBER = ("finance-officer@example.org", "finance-officer", "Molinos")
 
 MINIMAL_PDF = (
     b"%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n"
@@ -163,6 +176,7 @@ def seed(portal: Portal, approver: APIRequestContext | None) -> int:
 
     _program(portal)
     _fsp(portal)
+    _access_group_levels(portal)
     _team(portal)
     _registrations(portal)
     _statuses(portal)
@@ -195,15 +209,56 @@ def _approval_threshold(portal: Portal, approver: APIRequestContext) -> None:
 
 
 def _team(portal: Portal) -> None:
-    """Add TEAM_MEMBER to the program team."""
+    """Add TEAM_MEMBER, and ACCESS_GROUP_MEMBER with its access group, to the program team."""
     username, role = TEAM_MEMBER
-    if any(u.get("username") == username for u in portal.api("GET", "program:/users")):
+    _member(portal, username, role, [])
+    username, role, village = ACCESS_GROUP_MEMBER
+    access_groups = [{"programRegistrationAttributeName": "village", "value": village}]
+    _member(portal, username, role, access_groups)
+
+
+def _member(portal: Portal, username: str, role: str, access_groups: list[dict]) -> None:
+    """Make `username` a team member with `role`, unless it is one with `access_groups`."""
+
+    def key(groups: list[dict]) -> list[tuple[str, str]]:
+        return [(g["programRegistrationAttributeName"], g["value"]) for g in groups]
+
+    member = next(
+        (u for u in portal.api("GET", "program:/users") if u.get("username") == username), None
+    )
+    if member and key(member.get("accessGroups") or []) == key(access_groups):
         return
     user = next((u for u in portal.api("GET", "/users") if u.get("username") == username), None)
     if user is None:
         raise LookupError(f"user {username} not found on this environment")
-    portal.api("PUT", f"program:/users/{user['id']}", data={"roles": [role], "scope": ""})
-    logger.info("seed: added %s to the program team", username)
+    portal.api(
+        "PUT",
+        f"program:/users/{user['id']}",
+        data={"roles": [role], "scope": "", "accessGroups": access_groups},
+    )
+    logger.info("seed: set %s as %s in the program team", username, role)
+
+
+def _access_group_levels(portal: Portal) -> None:
+    """Make village a dropdown field and the program's only access group level."""
+    attributes = portal.api("GET", "program:")["programRegistrationAttributes"]
+    village = next(a for a in attributes if a["name"] == "village")
+    options = [o["option"] for o in village.get("options") or []]
+    if village["type"] != "dropdown" or options != [o["option"] for o in VILLAGE_OPTIONS]:
+        portal.api(
+            "PATCH",
+            "program:/registration-attributes/village",
+            data={"type": "dropdown", "options": VILLAGE_OPTIONS},
+        )
+        logger.info("seed: made village a dropdown")
+    levels = portal.api("GET", "program:/access-group-levels")
+    if levels["accessGroupRegistrationAttributeNames"] != ACCESS_GROUP_LEVELS:
+        portal.api(
+            "PUT",
+            "program:/access-group-levels",
+            data={"accessGroupRegistrationAttributeNames": ACCESS_GROUP_LEVELS},
+        )
+        logger.info("seed: set access group levels %s", ", ".join(ACCESS_GROUP_LEVELS))
 
 
 def _program(portal: Portal) -> None:

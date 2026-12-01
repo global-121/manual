@@ -460,7 +460,8 @@ def update_information_dialog(portal: Portal) -> Locator:
     """Update information dialog that asks for a reason after editing a field."""
     page = personal_information_tab(portal, UNIQUE)
     page.get_by_role("button", name="Edit information").click()
-    page.get_by_label("village").fill("Sarville")
+    village = page.get_by_test_id("edit-personal-information-village").locator("p-select")
+    pick(page, village, "Sarville")
     page.get_by_role("button", name="Save").click()
     submit = page.get_by_test_id("form-dialog-submit-button")
     submit.wait_for()
