@@ -12,7 +12,7 @@ from pathlib import Path
 from playwright.sync_api import Error as PlaywrightError
 from playwright.sync_api import Page, sync_playwright
 
-from .portal import PROGRAM_TITLE, Portal
+from .portal import PROGRAM_TITLE, Portal, hide_notices
 from .scenarios import SCENARIOS
 from .seed import seed
 
@@ -85,12 +85,14 @@ def main() -> int:
     failed = 0
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=not args.headed)
-        ctx = browser.new_context(
-            viewport=VIEWPORT,
-            device_scale_factor=1,
-            locale="en-GB",
-            timezone_id="Europe/Amsterdam",
-            ignore_https_errors=args.ignore_https_errors,
+        ctx = hide_notices(
+            browser.new_context(
+                viewport=VIEWPORT,
+                device_scale_factor=1,
+                locale="en-GB",
+                timezone_id="Europe/Amsterdam",
+                ignore_https_errors=args.ignore_https_errors,
+            )
         )
         ctx.set_default_timeout(15_000)
         portal = Portal(

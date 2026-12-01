@@ -11,6 +11,28 @@ from playwright.sync_api import APIRequestContext, BrowserContext, Locator, Page
 LOCALE = "en-GB"
 PROGRAM_TITLE = "Multipurpose cash"
 PROGRAM_NGO = "510 manual screenshots"
+# Temporary notices (e.g. scheduled maintenance) are removed from the layout, not just made
+# invisible, so the page looks as it does without them.
+NOTICES_CSS = "app-maintenance-notice { display: none !important; }"
+HIDE_NOTICES_JS = f"""(() => {{
+    const style = document.createElement('style');
+    style.textContent = {NOTICES_CSS!r};
+    const add = () => document.documentElement.appendChild(style);
+    // Init scripts run before the HTML is parsed, so the root element may not exist yet.
+    if (document.documentElement) return add();
+    new MutationObserver((_, observer) => {{
+        if (document.documentElement) {{
+            observer.disconnect();
+            add();
+        }}
+    }}).observe(document, {{ childList: true }});
+}})();"""
+
+
+def hide_notices(ctx: BrowserContext) -> BrowserContext:
+    """Hide temporary portal notices on every page opened in `ctx`, and return `ctx`."""
+    ctx.add_init_script(HIDE_NOTICES_JS)
+    return ctx
 
 
 class Portal:
