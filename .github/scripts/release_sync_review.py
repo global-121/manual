@@ -11,7 +11,7 @@ Environment:
 - GITHUB_REPOSITORY, GITHUB_TOKEN: provided automatically by GitHub Actions.
 - PR_NUMBER: optional; without it, all open release-sync PRs are checked once.
 - WAIT_SECONDS: optional; how long to wait for Copilot to finish working on PR_NUMBER.
-- COPILOT_ASSIGN_TOKEN: optional; used to request the team review if GITHUB_TOKEN may not.
+- COPILOT_ASSIGN_TOKEN: optional; used to mark ready or request the team if GITHUB_TOKEN may not.
 """
 
 import logging
@@ -76,11 +76,34 @@ def requested_since(events: list[dict], since: str) -> set[str]:
     return names
 
 
-def finalize(repo: str, number: int, token: str, team_token: str | None = None) -> bool:
+def mark_ready(node_id: str, token: str) -> dict:
+    """Mark a draft PR ready for review and return the GraphQL response."""
+    return api(
+        "/graphql",
+        token,
+        "POST",
+        {
+            "query": (
+                "mutation($id: ID!) { markPullRequestReadyForReview("
+                "input: {pullRequestId: $id}) { pullRequest { isDraft } } }"
+            ),
+            "variables": {"id": node_id},
+        },
+    )
+
+
+def is_ready(result: dict) -> bool:
+    """Return whether a markPullRequestReadyForReview response says the PR is no longer a draft."""
+    data = (result.get("data") or {}).get("markPullRequestReadyForReview") or {}
+    return not result.get("errors") and data.get("pullRequest", {}).get("isDraft") is False
+
+
+def finalize(repo: str, number: int, token: str, fallback_token: str | None = None) -> bool:
     """Mark a finished release PR ready and request review from the release reviewers.
 
     Both happen once per finished Copilot session: a PR moved back to draft, or reviewers who
-    already reviewed, are left alone until Copilot finishes new changes.
+    already reviewed, are left alone until Copilot finishes new changes. Steps GITHUB_TOKEN is
+    not allowed to do are retried with `fallback_token`.
 
     Returns:
         False if Copilot is still working on the PR, so it may be worth checking again.
@@ -101,22 +124,11 @@ def finalize(repo: str, number: int, token: str, team_token: str | None = None) 
 
     readied = any(e.get("event") == "ready_for_review" and e["created_at"] >= since for e in events)
     if pr["draft"] and not readied:
-        result = api(
-            "/graphql",
-            token,
-            "POST",
-            {
-                "query": (
-                    "mutation($id: ID!) { markPullRequestReadyForReview("
-                    "input: {pullRequestId: $id}) { pullRequest { isDraft } } }"
-                ),
-                "variables": {"id": pr["node_id"]},
-            },
-        )
-        if (
-            result.get("errors")
-            or result["data"]["markPullRequestReadyForReview"]["pullRequest"]["isDraft"]
-        ):
+        result = mark_ready(pr["node_id"], token)
+        if not is_ready(result) and fallback_token:
+            logger.info("GITHUB_TOKEN could not mark PR #%s ready: %s", number, result)
+            result = mark_ready(pr["node_id"], fallback_token)
+        if not is_ready(result):
             raise RuntimeError(f"Could not mark PR #{number} ready: {result}")
         logger.info("PR #%s marked ready for review.", number)
 
@@ -135,12 +147,12 @@ def finalize(repo: str, number: int, token: str, team_token: str | None = None) 
             api(f"{path}/requested_reviewers", token, "POST", body)
         except urllib.error.HTTPError as e:
             # GITHUB_TOKEN cannot always see organization teams.
-            if not team_token:
+            if not fallback_token:
                 raise RuntimeError(
                     f"Could not request global-121/{TEAM} on PR #{number} ({e.code}); "
                     "set the COPILOT_ASSIGN_TOKEN secret or request the team by hand."
                 ) from e
-            api(f"{path}/requested_reviewers", team_token, "POST", body)
+            api(f"{path}/requested_reviewers", fallback_token, "POST", body)
     logger.info("PR #%s: review requested from Gabriele510 and global-121/%s.", number, TEAM)
     return True
 
@@ -152,19 +164,19 @@ def main() -> None:
     """
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     repo, token = os.environ["GITHUB_REPOSITORY"], os.environ["GITHUB_TOKEN"]
-    team_token = os.environ.get("COPILOT_ASSIGN_TOKEN") or None
+    fallback_token = os.environ.get("COPILOT_ASSIGN_TOKEN") or None
     if os.environ.get("PR_NUMBER"):
         number = int(os.environ["PR_NUMBER"])
         if number <= 0:
             raise ValueError("PR_NUMBER must be a positive integer")
         deadline = time.monotonic() + int(os.environ.get("WAIT_SECONDS") or 0)
-        while not finalize(repo, number, token, team_token) and time.monotonic() < deadline:
+        while not finalize(repo, number, token, fallback_token) and time.monotonic() < deadline:
             time.sleep(POLL_SECONDS)
         return
     prs = api(f"/repos/{repo}/pulls?state=open&base=main&per_page=100", token)
     for pr in prs:
         if is_release_pr(pr, repo):
-            finalize(repo, pr["number"], token, team_token)
+            finalize(repo, pr["number"], token, fallback_token)
 
 
 if __name__ == "__main__":

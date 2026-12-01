@@ -17,7 +17,8 @@ on:
         type: string
 
 permissions:
-  contents: read
+  # markPullRequestReadyForReview is refused without contents: write. No PR code is checked out.
+  contents: write
   pull-requests: write
 
 concurrency:

@@ -167,11 +167,21 @@ class FinalizeTests(unittest.TestCase):
 
     @patch("release_sync_review.api")
     def test_graphql_failure_does_not_report_success(self, api):
-        """GraphQL errors in HTTP 200 responses must fail the workflow."""
-        api.side_effect = [deepcopy(PR), [FINISHED], {"errors": [{"message": "Permission denied"}]}]
-        with self.assertRaisesRegex(RuntimeError, "Permission denied"):
+        """GraphQL errors in HTTP 200 responses are retried with the PAT, then fail the run."""
+        # The response GITHUB_TOKEN got on #159.
+        forbidden = {
+            "data": {"markPullRequestReadyForReview": None},
+            "errors": [{"type": "FORBIDDEN", "message": "Resource not accessible by integration"}],
+        }
+        api.side_effect = [deepcopy(PR), [FINISHED], forbidden]
+        with self.assertRaisesRegex(RuntimeError, "not accessible"):
             finalize(REPO, 159, "token")
         self.assertEqual(api.call_count, 3)
+
+        api.reset_mock()
+        api.side_effect = [deepcopy(PR), [FINISHED], forbidden, READY, {}, {}]
+        self.assertTrue(finalize(REPO, 159, "token", "pat"))
+        self.assertEqual(api.call_args_list[3].args[:3], ("/graphql", "pat", "POST"))
 
 
 if __name__ == "__main__":
