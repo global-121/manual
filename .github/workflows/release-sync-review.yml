@@ -1,12 +1,14 @@
 name: 'Release sync: ready for review'
 
-# Copilot cannot mark its own PRs ready, and no event fires when it finishes working, so
-# open release-sync PRs are checked on a schedule (and when a review is requested).
+# Copilot cannot mark its own PRs ready, and no event fires when it finishes working. Copilot
+# renames the PR from "[WIP] ..." to its final title and updates it shortly before it finishes,
+# so each PR update starts a run that waits for Copilot to finish. Newer updates of the same PR
+# replace older waiting runs. The schedule is only a fallback: GitHub may delay it by hours.
 on:
-  schedule:
-    - cron: '*/15 * * * *'
   pull_request_target:
-    types: [review_requested]
+    types: [opened, reopened, edited, synchronize, review_requested]
+  schedule:
+    - cron: '17 * * * *'
   workflow_dispatch:
     inputs:
       pr_number:
@@ -19,8 +21,8 @@ permissions:
   pull-requests: write
 
 concurrency:
-  group: release-sync-review
-  cancel-in-progress: false
+  group: release-sync-review-${{ github.event.pull_request.number || 'all' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request_target' }}
 
 jobs:
   request-review:
@@ -29,7 +31,7 @@ jobs:
       (startsWith(github.event.pull_request.title, 'docs: update manual for 121 release ') &&
        startsWith(github.event.pull_request.head.ref, 'copilot/'))
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 20
     steps:
       # Never execute code from the PR in this privileged workflow.
       - uses: actions/checkout@v7
@@ -43,4 +45,5 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           COPILOT_ASSIGN_TOKEN: ${{ secrets.COPILOT_ASSIGN_TOKEN }}
           PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr_number }}
+          WAIT_SECONDS: ${{ github.event_name == 'pull_request_target' && '900' || '0' }}
         run: python3 .github/scripts/release_sync_review.py

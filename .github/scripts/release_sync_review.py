@@ -4,15 +4,19 @@ Copilot cloud agent opens release PRs as drafts and cannot mark them ready itsel
 issue is assigned with a user's token, the PR author is that user, not Copilot, and Copilot does
 not always request a review when it finishes. So completion is read from the PR timeline: the
 latest `copilot_work_finished` event of the Copilot app, with no newer `copilot_work_started`.
+No event fires on that, so the workflow runs when Copilot renames or updates the PR, shortly
+before it finishes, and waits for it.
 
 Environment:
 - GITHUB_REPOSITORY, GITHUB_TOKEN: provided automatically by GitHub Actions.
-- PR_NUMBER: optional; without it, all open release-sync PRs are checked.
+- PR_NUMBER: optional; without it, all open release-sync PRs are checked once.
+- WAIT_SECONDS: optional; how long to wait for Copilot to finish working on PR_NUMBER.
 - COPILOT_ASSIGN_TOKEN: optional; used to request the team review if GITHUB_TOKEN may not.
 """
 
 import logging
 import os
+import time
 import urllib.error
 
 from release_sync_issue import api
@@ -23,6 +27,7 @@ TEAM = "121-support"
 INITIATOR = "jmargutt"
 TITLE_PREFIX = "docs: update manual for 121 release "
 COPILOT_APP = "copilot-swe-agent"
+POLL_SECONDS = 20
 
 
 def is_release_pr(pr: dict, repo: str) -> bool:
@@ -71,11 +76,14 @@ def requested_since(events: list[dict], since: str) -> set[str]:
     return names
 
 
-def finalize(repo: str, number: int, token: str, team_token: str | None = None) -> None:
+def finalize(repo: str, number: int, token: str, team_token: str | None = None) -> bool:
     """Mark a finished release PR ready and request review from the release reviewers.
 
-    Reviewers are requested once per finished Copilot session, so reviewers who already
-    reviewed are asked again only after Copilot made new changes.
+    Both happen once per finished Copilot session: a PR moved back to draft, or reviewers who
+    already reviewed, are left alone until Copilot finishes new changes.
+
+    Returns:
+        False if Copilot is still working on the PR, so it may be worth checking again.
 
     Raises:
         RuntimeError: If the PR could not be marked ready or the team could not be requested.
@@ -84,14 +92,15 @@ def finalize(repo: str, number: int, token: str, team_token: str | None = None) 
     pr = api(path, token)
     if not is_release_pr(pr, repo):
         logger.info("Skipping PR #%s: not an open release-sync PR targeting main.", number)
-        return
+        return True
     events = timeline(repo, number, token)
     since = finished_at(events)
     if since is None:
-        logger.info("Skipping PR #%s: Copilot has not finished working on it.", number)
-        return
+        logger.info("PR #%s: Copilot has not finished working on it yet.", number)
+        return False
 
-    if pr["draft"]:
+    readied = any(e.get("event") == "ready_for_review" and e["created_at"] >= since for e in events)
+    if pr["draft"] and not readied:
         result = api(
             "/graphql",
             token,
@@ -133,22 +142,29 @@ def finalize(repo: str, number: int, token: str, team_token: str | None = None) 
                 ) from e
             api(f"{path}/requested_reviewers", team_token, "POST", body)
     logger.info("PR #%s: review requested from Gabriele510 and global-121/%s.", number, TEAM)
+    return True
 
 
 def main() -> None:
-    """Finalize the given PR, or every open release-sync PR when no number is given."""
+    """Finalize the given PR, or every open release-sync PR when no number is given.
+
+    With WAIT_SECONDS, a single PR is checked again until Copilot finished or time runs out.
+    """
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     repo, token = os.environ["GITHUB_REPOSITORY"], os.environ["GITHUB_TOKEN"]
     team_token = os.environ.get("COPILOT_ASSIGN_TOKEN") or None
     if os.environ.get("PR_NUMBER"):
-        numbers = [int(os.environ["PR_NUMBER"])]
-        if numbers[0] <= 0:
+        number = int(os.environ["PR_NUMBER"])
+        if number <= 0:
             raise ValueError("PR_NUMBER must be a positive integer")
-    else:
-        prs = api(f"/repos/{repo}/pulls?state=open&base=main&per_page=100", token)
-        numbers = [pr["number"] for pr in prs if is_release_pr(pr, repo)]
-    for number in numbers:
-        finalize(repo, number, token, team_token)
+        deadline = time.monotonic() + int(os.environ.get("WAIT_SECONDS") or 0)
+        while not finalize(repo, number, token, team_token) and time.monotonic() < deadline:
+            time.sleep(POLL_SECONDS)
+        return
+    prs = api(f"/repos/{repo}/pulls?state=open&base=main&per_page=100", token)
+    for pr in prs:
+        if is_release_pr(pr, repo):
+            finalize(repo, pr["number"], token, team_token)
 
 
 if __name__ == "__main__":

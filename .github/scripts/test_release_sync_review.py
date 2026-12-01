@@ -5,7 +5,7 @@ import urllib.error
 from copy import deepcopy
 from unittest.mock import call, patch
 
-from release_sync_review import finalize
+from release_sync_review import finalize, main
 
 REPO = "global-121/manual"
 PATH = f"/repos/{REPO}/pulls/159"
@@ -92,8 +92,26 @@ class FinalizeTests(unittest.TestCase):
             with self.subTest(events=events):
                 api.reset_mock()
                 api.side_effect = [deepcopy(PR), events]
-                finalize(REPO, 159, "token")
+                self.assertFalse(finalize(REPO, 159, "token"))
                 self.assertEqual(api.call_count, 2)
+
+    @patch("release_sync_review.time")
+    @patch("release_sync_review.finalize")
+    def test_pr_event_waits_for_copilot_to_finish(self, finalize_, time_):
+        """A PR event keeps checking until Copilot finished, and gives up at the deadline."""
+        env = {"GITHUB_REPOSITORY": REPO, "GITHUB_TOKEN": "t", "PR_NUMBER": "159"}
+        time_.monotonic.side_effect = [0, 10, 20, 30]
+        finalize_.side_effect = [False, False, True]
+        with patch.dict("os.environ", env | {"WAIT_SECONDS": "900"}, clear=True):
+            main()
+        self.assertEqual(finalize_.call_count, 3)
+
+        finalize_.reset_mock(side_effect=True)
+        finalize_.return_value = False
+        time_.monotonic.side_effect = [0, 10, 1000]
+        with patch.dict("os.environ", env | {"WAIT_SECONDS": "900"}, clear=True):
+            main()
+        self.assertEqual(finalize_.call_count, 2)
 
     @patch("release_sync_review.api")
     def test_scheduled_reruns_do_not_request_again(self, api):
@@ -107,6 +125,13 @@ class FinalizeTests(unittest.TestCase):
         ]
         api.side_effect = [pr, events]
         finalize(REPO, 159, "token")
+        self.assertEqual(api.call_count, 2)
+
+        # Moved back to draft by a person after the handoff: later PR edits keep it a draft.
+        api.reset_mock()
+        ready = {"event": "ready_for_review", "created_at": "2026-11-30T18:10:00Z"}
+        api.side_effect = [deepcopy(pr) | {"draft": True}, [*events, ready]]
+        self.assertTrue(finalize(REPO, 159, "token"))
         self.assertEqual(api.call_count, 2)
 
     @patch("release_sync_review.api")
