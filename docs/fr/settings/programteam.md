@@ -115,10 +115,13 @@ Lorsque des groupes d'accès sont configurés, les fenêtres **Ajouter un utilis
 - Si vous le souhaitez, sélectionnez une option pour le niveau suivant. Vous ne pouvez sélectionner un niveau qu'après avoir sélectionné le niveau supérieur ;
 - Cliquez sur **Ajouter à l'équipe** ou **Enregistrer les modifications**.
 
+![Fenêtre Modifier l'utilisateur avec le niveau 1 du groupe d'accès défini sur Molinos](../assets/img/settings-programteam-accessgroup.png)
+
 Un niveau laissé vide signifie « Tous » : l'utilisateur a accès à tout ce qui se trouve dans le niveau supérieur. Par exemple, si vous sélectionnez la région A et laissez le niveau du district vide, l'utilisateur a accès à tous les districts de la région A. Si vous laissez tous les niveaux vides, l'utilisateur a accès à tous les enregistrements.
 
 Le tableau de l'équipe du programme affiche le groupe d'accès de chaque membre de l'équipe dans la colonne **Groupe d'accès**. Les membres de l'équipe qui ont accès à tous les enregistrements affichent **Tous**.
 
+![Tableau de l'équipe du programme avec la colonne Groupe d'accès](../assets/img/settings-programteam-accessgroupcolumn.png)
 Les utilisateurs qui ont un groupe d'accès ne voient et ne mettent à jour que les enregistrements de leur groupe d'accès. Le profil d'enregistrement affiche le **Groupe d'accès** de chaque enregistrement. Dans l'onglet **Fichiers** de la page Suivi, ces utilisateurs ne voient que les fichiers téléchargés par des utilisateurs de leur propre groupe d'accès ou d'un groupe plus restreint au sein de celui-ci.
 
 !!! Important "Règles pour les groupes d'accès"

@@ -103,9 +103,13 @@ When access groups are set up, the **Add user to team** and **Edit user** window
 - Optionally, select an option for the next level. You can only select a level after you have selected the level above it;
 - Click **Add to team** or **Save changes**.
 
+![Edit user window with the access group Level 1 set to Molinos](../assets/img/settings-programteam-accessgroup.png)
+
 A level that you leave empty means "All": the user has access to everything in the level above. For example, if you select Region A and leave the district level empty, the user has access to every district in Region A. If you leave all levels empty, the user has access to all registrations.
 
 The program team table shows the access group of each team member in the **Access group** column. Team members with access to all registrations show **All**.
+
+![Program team table with the Access group column](../assets/img/settings-programteam-accessgroupcolumn.png)
 
 Users with an access group only see and update the registrations of their access group. The registration profile shows the **Access group** of each registration. On the **Files** tab of the Monitoring page, these users only see the files uploaded by users of their own access group or of a narrower one within it.
 

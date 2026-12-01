@@ -13,7 +13,7 @@ from dataclasses import dataclass
 from playwright.sync_api import Locator, Page
 
 from .portal import LOCALE, Portal, hide_notices
-from .seed import PEOPLE, TEAM_MEMBER
+from .seed import ACCESS_GROUP_MEMBER, PEOPLE, TEAM_MEMBER
 
 
 @dataclass
@@ -987,16 +987,16 @@ def add_user_to_team(portal: Portal) -> Locator:
     return Portal.clip_around(dialog)
 
 
-def team_row(page: Page) -> Locator:
-    """Return the program team row of the seeded extra team member."""
-    return Portal.table(page).locator("tbody tr").filter(has_text=TEAM_MEMBER[0])
+def team_row(page: Page, username: str = TEAM_MEMBER[0]) -> Locator:
+    """Return the program team row of `username` (default: the seeded extra team member)."""
+    return Portal.table(page).locator("tbody tr").filter(has_text=username)
 
 
-def team_row_menu(portal: Portal) -> Page:
-    """Open the program team page with the extra team member's row menu open."""
+def team_row_menu(portal: Portal, username: str = TEAM_MEMBER[0]) -> Page:
+    """Open the program team page with the row menu of `username` open."""
     page = settings("users/team")(portal)
     portal.wait_for_table(page)
-    team_row(page).locator("button").last.click()
+    team_row(page, username).locator("button").last.click()
     page.get_by_role("menuitem").first.wait_for()
     page.wait_for_timeout(400)
     return page
@@ -1022,6 +1022,36 @@ def team_edit(portal: Portal) -> Locator:
     Portal.highlight(dialog.locator("p-multiselect").first)
     Portal.highlight(button)
     return Portal.clip_around(dialog)
+
+
+def team_access_group_edit(portal: Portal) -> Locator:
+    """Edit user dialog of the team member with an access group, Level 1 highlighted."""
+    page = team_row_menu(portal, ACCESS_GROUP_MEMBER[0])
+    block_writes(page)
+    page.get_by_role("menuitem", name="Edit").click()
+    dialog = page.get_by_role("alertdialog").filter(visible=True)
+    level = dialog.get_by_test_id("access-group-level-1")
+    level.filter(has_text=ACCESS_GROUP_MEMBER[2]).wait_for()
+    page.wait_for_timeout(400)
+    unfocus(page)
+    wrapper = dialog.locator("app-form-field-wrapper").filter(
+        has=page.get_by_test_id("access-group-level-1")
+    )
+    Portal.highlight(wrapper)
+    Portal.highlight(dialog.get_by_role("button", name="Save changes"))
+    return Portal.clip_around(dialog)
+
+
+def team_access_group_column(portal: Portal) -> Locator:
+    """Program team table with the Access group column and one member's access group."""
+    page = settings("users/team")(portal)
+    table = portal.wait_for_table(page)
+    cell = (
+        team_row(page, ACCESS_GROUP_MEMBER[0]).locator("td").filter(has_text=ACCESS_GROUP_MEMBER[2])
+    )
+    Portal.highlight(table.locator("th").filter(has_text="Access group"))
+    Portal.highlight(cell)
+    return Portal.clip_around(card(page, "Program team"))
 
 
 def edit_payment_approval(portal: Portal) -> tuple[Page, Locator]:
@@ -1254,6 +1284,16 @@ SCENARIOS = [
         team_remove,
     ),
     Scenario("settings-programteameditpng.png", "Edit user dialog", team_edit),
+    Scenario(
+        "settings-programteam-accessgroup.png",
+        "Edit user dialog with an access group, Level 1 highlighted",
+        team_access_group_edit,
+    ),
+    Scenario(
+        "settings-programteam-accessgroupcolumn.png",
+        "Program team table, Access group column highlighted",
+        team_access_group_column,
+    ),
     Scenario(
         "settings-paymentapproval1.png",
         "Payment approval, first step users",
