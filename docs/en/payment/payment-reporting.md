@@ -7,7 +7,7 @@ hide:
 Audit trail can be performed in 121 for financial reporting and data changes overview at a general or individual level. The Payments page in your program will display information about any completed installments or payment rounds. If no payments have been made yet, no details will appear. However, if some installments are already in progress, you will see each individual installment.
 
 !!! Important "Who can perform actions in this page?"
-    Only the Finance Manager can download the **Payment report** of a payment. Users who can see the Payments page can also view the **Payment log** of each payment. The exports on the Payments page itself need extra permissions; see the notes below. [Learn more about Roles & Permissions](../users/description-roles.md)
+    Only the Finance Manager can download the **Payment report** of a payment and export all payments from the Payments page. Users who can see the Payments page can also view the **Payment log** of each payment. The other exports on the Payments page need extra permissions; see the notes below. [Learn more about Roles & Permissions](../users/description-roles.md)
 
 ## Download the General financial reporting
 
@@ -21,9 +21,7 @@ To export a general financial report:
   The file will be exported into the download folder as an Excel file.
 
 !!! Important "Who sees the Export button on the Payments page?"
-    The **Export** button on the Payments page is only shown to users who have both the permission to export registration data with personal information and the permission to export payment data. The **Payments** option also needs at least one payment in the program.
-
-    None of the standard roles has both permissions: the CVA Manager can export registration data, and the Finance Manager can export payment data. With the standard roles, you will therefore not see **Export** > **Payments**. A Finance Manager can download the data of each payment with the **Payment report** (see below).
+    The **Export** button on the Payments page is only shown to users who can use at least one of its options. The **Payments** option needs the permission to export payment data, which the Finance Manager has. It also needs at least one payment in the program.
 
 !!! Info "TIPS: Only download Excel files when required and delete after exporting / using"
     Excel files should only be downloaded when required to ensure personal data is kept secure. After use, Excel files should be deleted from your computer to keep personal data secure and prevent mistakes using old files. This way, you will always have the latest updated data in 121.
@@ -61,7 +59,7 @@ To download one of these files:
 4. Click on **Proceed**
 
 !!! Note "Permissions for these exports"
-    Each of these options needs its own export permission, which none of the standard roles has. The 121 support team can add it to a role. Because the options are in the same **Export** menu, you also need the permissions for the **Export** button described above.
+    Each of these options needs its own export permission, which none of the standard roles has. The 121 support team can add it to a role.
 
 ---
 
@@ -91,7 +89,7 @@ Detailed payment information can be found in each separate installment and for e
 | Category | Description |
 | ---- | ---- |
 | **Data change** | The log will show **Data Changes** followed by the value or field name that was edited, the **old status** and the **new status**, as well as the 121 user account performing the change. |
-| **Transaction** | The log will show the **payment date and time**, the **payment status** (successful, approved, pending approval, failed) and the 121 user account executing the payment. In the dropdown, the transaction date, approver details, transfer value, and FSP name will be indicated. For Albert Heijn vouchers, the dropdown also shows the **Current balance** of the voucher, with a **View voucher** button. Click it to see the voucher, then click **Download** or **Print voucher**. |
+| **Transaction** | The log will show the **payment date and time**, the **payment status** (successful, approved, pending approval, failed) and the 121 user account executing the payment. In the dropdown, the transaction date, approver details, transfer value, and FSP name will be indicated. For Albert Heijn vouchers, the dropdown also shows the **Current balance** of the voucher. Users with the permission to view vouchers also see a **View voucher** button: click it to see the voucher, then click **Download** or **Print voucher**. None of the standard roles has this permission; contact the 121 support team if you need it. |
 | **Message** | The log will show the **message template title**, the sending date, the sending status, the message content and the 121 user account performing the action. |
 | **Status Update** | The log will show the **Status update**, the date and time, the **old** and **new status** and the 121 user account performing the status update. |
 | **Notes** | The log will show the **notes** history, the date and time, the content and the 121 user account adding the notes into the Registration profile. A note can be added manually by clicking on **Actions** and then **Add note** (right side). |

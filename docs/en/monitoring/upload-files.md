@@ -31,7 +31,7 @@ The **Monitoring page** allows users to upload files that provide additional inf
 
 ![Upload Files Information](../assets/img/UploadFilesInfo.png)
 
-*Only Program Admin, CVA Manager, and Finance Manager can upload files. The files are not visible to users with the View without PII, Approver or Program Team Manager role. Users with an assigned scope can only access files that fall under their scope. E.g., documents relevant for 1 branch are not accessible for users that have a scope for another branch.*
+*Only Program Admin, CVA Manager, and Finance Manager can upload files. The files are not visible to users with the View without PII, Approver or Program Team Manager role. Users with an assigned scope can only access files that fall under their scope. E.g., documents relevant for 1 branch are not accessible for users that have a scope for another branch. Users with an [access group](../settings/programteam.md#assign-access-groups) only see the files uploaded by users of their own access group or of a narrower one within it. Files uploaded by users with access to all registrations are only visible to users with access to all registrations.*
 
 To view a file:
 

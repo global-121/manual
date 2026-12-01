@@ -25,6 +25,7 @@ A list of key terms used in the 121 platform.
 | **FSP** | Financial Service Provider - an entity that provides financial services, which may include digital payment services. |
 | **Budget** | Amount of money in the project that will be disbursed to included people/households. |
 | **Registrations** | People or households that registered, subscribed to a program. |
+| **Access group** | A part of the registrations (for example a region or district), based on registration data. A team member with an access group can only see and update the registrations in that group. |
 | **Import** | Adding or uploading data from Excel file or interview forms e.g. "import registrations". |
 | **Export** | Downloading content from the 121 Platform. |
 | **Actions** | Indicates something a user can do that affects one or multiple registrations, e.g. sending a message, adding a note, or updating the information. |

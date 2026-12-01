@@ -4,13 +4,14 @@ hide:
   - toc
 ---
 
-La page **Équipe du programme** se trouve dans chacun de vos programmes actifs sous **Paramètres** - **Utilisateurs**. Vous pouvez configurer une équipe différente par programme. Cette page explique quatre actions :
+La page **Équipe du programme** se trouve dans chacun de vos programmes actifs sous **Paramètres** - **Utilisateurs**. Vous pouvez configurer une équipe différente par programme. Cette page explique les actions suivantes :
 
 - [Voir votre équipe de programme](#voir-votre-%C3%A9quipe-de-programme)
 - [Configurer votre équipe de programme](#configurer-votre-%C3%A9quipe-de-programme)
 - [Ajouter un membre à l'équipe](#ajouter-un-membre-%C3%A0-l%C3%A9quipe)
 - [Retirer un membre de l'équipe](#retirer-un-membre-de-l%C3%A9quipe)
 - [Modifier les rôles et permissions assignés](#modifier-les-r%C3%B4les-et-permissions-assign%C3%A9s)
+- [Attribuer des groupes d'accès](#attribuer-des-groupes-dacc%C3%A8s)
 
 !!! Important "Qui peut effectuer des actions sur cette page ?"
     L'administrateur du programme et le responsable de l'équipe du programme peuvent effectuer des actions sur cette page. Le responsable CVA peut consulter l'équipe du programme. [En savoir plus sur les rôles et permissions](../users/description-roles.md)
@@ -35,6 +36,7 @@ Après la création du programme, vous devez configurer votre équipe de program
 - Impossible de trouver l'utilisateur ? Son compte doit être créé et [ajouté à la plateforme 121 en premier.](../users/add-users.md) ;
 - Dans le deuxième champ **Sélectionner le(s) rôle(s)**, vous pouvez maintenant sélectionner et **attribuer un ou plusieurs rôle(s)** dans la liste déroulante ;
 - Si le périmètre (scope) est activé dans votre programme, remplissez le champ **Attribuer un périmètre (scope)\***. Laissez-le vide pour donner à l'utilisateur l'accès à tous les enregistrements ;
+- Si des groupes d'accès sont configurés dans votre programme, sélectionnez le [groupe d'accès](#attribuer-des-groupes-dacc%C3%A8s) de l'utilisateur. Laissez les niveaux vides pour donner à l'utilisateur l'accès à tous les enregistrements ;
 - Cliquez sur **Ajouter à l'équipe**.
 
 ![Équipe du programme](../assets/img/settings-programteampng.png)
@@ -55,6 +57,7 @@ Après la création du programme, vous devez configurer votre équipe de program
 - Sélectionnez un utilisateur ;
 - Sélectionnez le(s) rôle(s) assigné(s) ;
 - Si le périmètre (scope) est activé dans votre programme, remplissez le champ **Attribuer un périmètre (scope)\***. Laissez-le vide pour donner à l'utilisateur l'accès à tous les enregistrements ;
+- Si des groupes d'accès sont configurés dans votre programme, sélectionnez le [groupe d'accès](#attribuer-des-groupes-dacc%C3%A8s) de l'utilisateur. Laissez les niveaux vides pour donner à l'utilisateur l'accès à tous les enregistrements ;
 - Cliquez sur **Ajouter à l'équipe**.
 
 !!! Info "Utilisateurs déjà membres de l'équipe"
@@ -89,12 +92,39 @@ Les membres de l'équipe doivent être retirés du programme s'ils ne travaillen
 - Sélectionnez **Modifier** ;
 - Dans le champ **Sélectionner le(s) rôle(s)**, **sélectionnez ou désélectionnez** les rôles que vous souhaitez attribuer à l'utilisateur ;
 - Si le périmètre (scope) est activé dans votre programme, mettez à jour le champ **Attribuer un périmètre (scope)\*** si nécessaire ;
+- Si des groupes d'accès sont configurés dans votre programme, mettez à jour le [groupe d'accès](#attribuer-des-groupes-dacc%C3%A8s) si nécessaire ;
 - Cliquez sur **Enregistrer les modifications** pour confirmer.
 
 !!! Note
     Vous ne pouvez pas modifier vos propres rôles. Demandez à un autre administrateur du programme ou responsable de l'équipe du programme de le faire.
 
 ![Modifier un utilisateur](../assets/img/settings-programteameditpng.png)
+
+---
+
+<a id="attribuer-des-groupes-dacc%C3%A8s"></a>
+
+### Attribuer des groupes d'accès
+
+Les groupes d'accès limitent les enregistrements qu'un membre de l'équipe peut voir et mettre à jour. Ils sont basés sur des données d'enregistrement avec des options de réponse fixes, par exemple la région et le district. Un programme peut avoir jusqu'à quatre niveaux, du plus large au plus restreint. L'équipe de soutien 121 configure les niveaux de groupes d'accès de votre programme. <!-- VERIFY: who sets up the access group levels (the portal tooltip says "Access groups are defined in the Registration data section of settings", but the portal has no screen for this in v26.11-2) -->
+
+Lorsque des groupes d'accès sont configurés, les fenêtres **Ajouter un utilisateur à l'équipe** et **Modifier l'utilisateur** ont une section **Groupe d'accès**, avec un champ par niveau (**Niveau 1 :**, **Niveau 2 :**, ...). <!-- VERIFY: French portal labels "Modifier l'utilisateur", "Groupe d'accès", "Niveau 1 :" and "Tous" are not verified against the French locale -->
+
+- Ouvrez la fenêtre **Ajouter un utilisateur à l'équipe** ou **Modifier l'utilisateur**, comme décrit ci-dessus ;
+- Sous **Groupe d'accès**, sélectionnez une option pour **Niveau 1 :** ;
+- Si vous le souhaitez, sélectionnez une option pour le niveau suivant. Vous ne pouvez sélectionner un niveau qu'après avoir sélectionné le niveau supérieur ;
+- Cliquez sur **Ajouter à l'équipe** ou **Enregistrer les modifications**.
+
+Un niveau laissé vide signifie « Tous » : l'utilisateur a accès à tout ce qui se trouve dans le niveau supérieur. Par exemple, si vous sélectionnez la région A et laissez le niveau du district vide, l'utilisateur a accès à tous les districts de la région A. Si vous laissez tous les niveaux vides, l'utilisateur a accès à tous les enregistrements.
+
+Le tableau de l'équipe du programme affiche le groupe d'accès de chaque membre de l'équipe dans la colonne **Groupe d'accès**. Les membres de l'équipe qui ont accès à tous les enregistrements affichent **Tous**.
+
+Les utilisateurs qui ont un groupe d'accès ne voient et ne mettent à jour que les enregistrements de leur groupe d'accès. Le profil d'enregistrement affiche le **Groupe d'accès** de chaque enregistrement. Dans l'onglet **Fichiers** de la page Suivi, ces utilisateurs ne voient que les fichiers téléchargés par des utilisateurs de leur propre groupe d'accès ou d'un groupe plus restreint au sein de celui-ci.
+
+!!! Important "Règles pour les groupes d'accès"
+    - Les utilisateurs ayant le rôle Admin ont toujours accès à tous les enregistrements. Leur groupe d'accès ne peut pas être modifié.
+    - Vous ne pouvez pas modifier votre propre groupe d'accès. Demandez à un autre administrateur du programme ou responsable de l'équipe du programme de le faire.
+    - Les approbateurs approuvent les paiements pour l'ensemble du programme : ils ne peuvent donc pas avoir de groupe d'accès. Voir [Approbation des paiements](./payment-approval.md).
 
 ---
 
