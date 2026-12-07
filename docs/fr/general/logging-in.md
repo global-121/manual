@@ -7,20 +7,21 @@ hide:
 !!! Note
     Pour des raisons de sécurité, si vous vous connectez avec votre adresse e-mail (avec un code à usage unique ou un mot de passe), vous êtes automatiquement déconnecté de la plateforme après 33 heures. Vous pouvez vous reconnecter de la même manière.
 
-Vous pouvez vous connecter avec un **code à usage unique** envoyé à votre adresse e-mail, ou avec votre **mot de passe**. Au cours des prochains mois, la plateforme 121 passera progressivement à la connexion par code à usage unique uniquement.
+Vous pouvez vous connecter avec un **code à usage unique** envoyé à votre adresse e-mail, ou avec votre **mot de passe**. Au cours des prochains mois, la plateforme 121 passera progressivement à la connexion par code à usage unique uniquement. Pour l'instant, la page de connexion s'ouvre sur la connexion par mot de passe.
 
-<!-- VERIFY: French portal labels for "Send code", "Enter your code", "Go back to the previous page", "Request new code", "Log in with password instead" and "Log in with a one-time code instead" are not available in the platform repo; check them in the French portal. -->
+<!-- VERIFY: French portal labels for "Send code", "Enter your code", "Go back to the previous page", "Request new code", "Log in with password instead" and "Log in with a one-time code instead" are not translated yet: the French portal on staging (v26.12-1) shows them in English. Check them again once they are translated in Lokalise. -->
 
 ### Comment se connecter avec un code à usage unique
 
 Si vous **vous connectez pour la première fois**, vous aurez reçu par **e-mail** **le lien** vers la plateforme 121 de votre organisation.
 
 - Accédez à la page de connexion.
+- Cliquez sur **Se connecter avec un code à usage unique**.
 - Entrez votre adresse e-mail dans la boîte « E-mail ». *Assurez-vous d'écrire votre adresse e-mail sans espaces supplémentaires.*
 - Cliquez sur le bouton **Envoyer le code**.
 - Consultez votre boîte de réception : vous recevez un e-mail avec l'objet « Your 121 Portal sign-in code ». *Si vous ne le trouvez pas, vérifiez votre dossier de courrier indésirable (spam).*
 - Entrez le code de 6 caractères dans les cases « Saisissez votre code ». *Vous pouvez aussi copier-coller le code. Les majuscules et les minuscules sont acceptées.*
-- Cliquez sur le bouton **Se connecter**.
+- Vous êtes connecté automatiquement lorsque vous saisissez le dernier caractère ou collez le code complet.
 
 Si vous avez saisi une mauvaise adresse e-mail, cliquez sur **Revenir à la page précédente** pour la modifier.
 
@@ -38,13 +39,12 @@ Si vous avez saisi une mauvaise adresse e-mail, cliquez sur **Revenir à la page
 
 Si vous **vous connectez pour la première fois**, vous aurez reçu vos identifiants de connexion par e-mail. **N'oubliez pas de modifier votre mot de passe la première fois que vous vous connectez**. Pour plus de détails sur la modification de votre mot de passe, consultez [cette page](../general/change-current-password.md).
 
-- Accédez à la page de connexion.
-- Cliquez sur **Se connecter avec un mot de passe**.
+- Accédez à la page de connexion. *Si la page demande un code à usage unique, cliquez sur **Se connecter avec un mot de passe**.*
 - Entrez votre adresse e-mail dans la boîte « E-mail ». *Assurez-vous d'écrire votre adresse e-mail sans espaces supplémentaires.*
 - **Entrez le mot de passe qui a été partagé dans l'e-mail** dans la boîte « Mot de passe ». *Si vous souhaitez vérifier que vous avez écrit correctement votre mot de passe, vous pouvez cliquer sur l'icône de l'œil :material-eye:*
 - Cliquez sur le bouton **Se connecter**.
 
-Pour revenir à la connexion avec un code, cliquez sur **Se connecter avec un code à usage unique**.
+Pour vous connecter plutôt avec un code, cliquez sur **Se connecter avec un code à usage unique**.
 
 ![Page de connexion](../assets/img/LoginPage.png)
 
