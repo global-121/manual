@@ -71,10 +71,14 @@ class Portal:
         """
         page = self.ctx.new_page()
         page.goto(f"{self.portal_url}/{LOCALE}/login")
+        password_instead = page.get_by_role("button", name="Log in with password instead")
+        page.get_by_label("E-mail").or_(password_instead).first.wait_for()
+        if password_instead.is_visible():
+            password_instead.click()
         page.get_by_label("E-mail").fill(username)
         page.get_by_label("Password").fill(password)
         with page.expect_response(lambda r: r.url.endswith("/users/login")) as resp:
-            page.get_by_role("button", name="Log in").click()
+            page.get_by_role("button", name="Log in", exact=True).click()
         if not resp.value.ok:
             raise RuntimeError(f"login failed: HTTP {resp.value.status}")
         self.permissions = resp.value.json().get("permissions") or {}

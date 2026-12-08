@@ -19,6 +19,8 @@ La **page Suivi** permet aux utilisateurs de télécharger des pièces jointes o
 
 ![Onglet Fichier de suivi](../assets/img/MonitoringPageFilestab.png)
 
+Si des [groupes d'accès](../settings/programteam.md#attribuer-des-groupes-dacc%C3%A8s) sont configurés dans votre programme, la colonne **Groupe d'accès** affiche le groupe d'accès de l'utilisateur qui a téléchargé le fichier, au moment du téléchargement. La colonne est vide pour les fichiers téléchargés par des utilisateurs ayant accès à tous les enregistrements. <!-- VERIFY: French portal label for the "Access group" column; the French portal on staging (v26.12-1) shows it in English. -->
+
 ---
 
 ## Télécharger un fichier

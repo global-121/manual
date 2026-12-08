@@ -19,6 +19,8 @@ The **Monitoring page** allows users to upload files that provide additional inf
 
 ![Monitoring File tab](../assets/img/MonitoringPageFilestab.png)
 
+If [access groups](../settings/programteam.md#assign-access-groups) are set up in your program, the **Access group** column shows the access group of the user who uploaded the file, at the time of upload. The column is empty for files uploaded by users with access to all registrations.
+
 ---
 
 ## Uploading a File
