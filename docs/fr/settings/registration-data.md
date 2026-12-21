@@ -5,7 +5,7 @@ hide:
 ---
 
 !!! Important "Qui peut effectuer des actions sur cette page ?"
-    L'administrateur du programme peut consulter, configurer et mettre à jour l'intégration entre votre formulaire Kobo et la plateforme 121, les questions d'enregistrement et les champs de dédoublonnage. L'administrateur du programme et le responsable CVA peuvent configurer le nom complet des enregistrements. [En savoir plus sur les rôles et permissions](../users/description-roles.md)
+    L'administrateur du programme peut consulter, configurer et mettre à jour l'intégration entre votre formulaire Kobo et la plateforme 121, les questions d'enregistrement et les champs de dédoublonnage. L'administrateur du programme et le responsable CVA peuvent configurer le nom complet des enregistrements et les groupes d'accès. [En savoir plus sur les rôles et permissions](../users/description-roles.md)
 
 La plateforme 121 propose une intégration avec KoboToolbox. Si vous utilisez cet outil pour la collecte de données, vous pouvez l'intégrer à votre programme dans 121. Les enregistrements sont ensuite ajoutés automatiquement à 121 en temps réel. Notez que les Sociétés nationales du Mouvement RCRC peuvent créer leur formulaire Kobo via le serveur [IFRC](https://kobo.ifrc.org/) gratuitement. Si vous utilisez un autre outil de collecte de données, vous pouvez [importer vos enregistrements via Excel](../registration/registration-import-list.md).
 
@@ -18,6 +18,7 @@ Vous configurez et gérez l'intégration entre votre formulaire Kobo et 121 sur 
 - [Gérer votre intégration Kobo](#g%C3%A9rer-votre-int%C3%A9gration-kobo)
 - [Simplifier les libellés des questions](#simplifier-les-libell%C3%A9s-des-questions)
 - [Configurer le nom complet](#configurer-le-nom-complet)
+- [Configurer les groupes d'accès](#configurer-les-groupes-dacc%C3%A8s)
 - [Dédoublonnage](#d%C3%A9doublonnage)
 - [Voir vos enregistrements](#voir-vos-enregistrements)
 
@@ -194,6 +195,26 @@ Sur la carte **Full name setup**, vous sélectionnez le ou les champs de votre f
 
 !!! Note
     Seuls l'administrateur du programme et le responsable CVA peuvent modifier les champs du nom. Si aucun champ n'est sélectionné, la carte affiche **No name field selected**, et le tableau des enregistrements et la page de profil affichent **Set up needed** à la place du nom.
+
+<a id="configurer-les-groupes-dacc%C3%A8s"></a>
+
+## Configurer les groupes d'accès
+
+Sur la carte **Access groups**, vous choisissez les champs d'enregistrement qui limitent les enregistrements auxquels un membre de l'équipe a accès, par exemple par lieu : province, ville et quartier. Chaque champ est un niveau d'accès. Si vous utilisez plusieurs champs, ajoutez-les du plus large au plus restreint. Vous pouvez ajouter jusqu'à quatre niveaux. Seuls les champs à liste déroulante (questions avec des options de réponse fixes) peuvent être utilisés. La carte est aussi disponible si vous n'utilisez pas Kobo et importez vos enregistrements via Excel. <!-- VERIFY: French portal labels "Access groups", "Level 1:", "Select a field", "Add access level", "Select field by clicking on "Edit"" and "No dropdown fields available" are new in v26.12-2 and not verified against the French locale -->
+
+- Accédez à la page **Données d'enregistrement** sous **Paramètres** ;
+- Sur la carte **Access groups**, cliquez sur **:octicons-pencil-24: Modifier** ;
+- Sous **Level 1:**, sélectionnez un champ dans la liste **Select a field** ;
+- Pour ajouter un niveau plus restreint, cliquez sur **:material-plus: Add access level** et sélectionnez un champ ;
+- Pour supprimer un niveau, cliquez sur **:material-trash-can-outline:** à côté de celui-ci ;
+- Cliquez sur **:material-check: Sauvegarder**.
+
+Après la sauvegarde, vous pouvez attribuer un groupe d'accès à chaque membre de l'équipe sur la [page Équipe du programme](./programteam.md#attribuer-des-groupes-dacc%C3%A8s).
+
+!!! Note
+    Seuls l'administrateur du programme et le responsable CVA peuvent modifier les groupes d'accès. Si aucun champ n'est sélectionné, la carte affiche **Level 1: Select field by clicking on "Edit"**. Si votre programme n'a pas de champ à liste déroulante, la liste affiche **No dropdown fields available**.
+
+    Vous ne pouvez pas déplacer ou supprimer un niveau utilisé dans le groupe d'accès d'un membre de l'équipe ou d'un fichier téléchargé. Retirez d'abord ce groupe d'accès des membres de l'équipe.
 
 ## Dédoublonnage
 

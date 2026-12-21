@@ -7,14 +7,13 @@ hide:
 !!! Note
     Due to security reasons, if you log in with your email address (with a one-time code or a password), you are automatically logged out of the platform after 33 hours. You can log in again in the same way.
 
-You can log in with a **one-time code** that is sent to your email, or with your **password**. Over the next months, the 121 platform will gradually move towards one-time code only. For now, the login page opens with the password login.
+You can log in with a **one-time code** that is sent to your email, or with your **password**. Over the next months, the 121 platform will gradually move towards one-time code only. The login page opens with the one-time code login.
 
 ### How to log in with a one-time code
 
 If you are **logging in for the first time** you will have received **the link** to the 121 platform of your organisation in **your email**.
 
 - Go to the login page.
-- Click **Log in with a one-time code instead**.
 - Enter your email address in the "E-mail" box. *Make sure you write your email address without any additional spaces.*
 - Click the **Send code** button.
 - Check your email for a message with the subject "Your 121 Portal sign-in code". *If you can't find it, check your spam folder.*
@@ -37,7 +36,8 @@ If you entered the wrong email address, click **Go back to the previous page** t
 
 If you are **logging in for the first time** you will have received your login details in your email. **Don't forget to change your password the first time you login**. For more details on changing your password see [this page](../general/change-current-password.md).
 
-- Go to the login page. *If the page asks for a one-time code, click **Log in with password instead**.*
+- Go to the login page.
+- Click **Log in with password instead**.
 - Enter your email address in the "E-mail" box. *Make sure you write your email address without any additional spaces.*
 - **Enter the password that was shared in the email** in the "Password" box. *If you want to check if you've written your password correctly, you can click the eye-icon.:material-eye:*
 - Click the **Log in** button.
