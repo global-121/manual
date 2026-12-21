@@ -27,7 +27,7 @@ Every time a new program starts, a user with Organisational Admin rights can cre
 
 Upon completion of the 3 steps, you are directed to the [Program Settings](../settings/settings-overview.md) to finish your program creation. You can do this straight away or at a later time, as long as it is done before your program starts.
 
-You are added to the program team of the new program with the **Program Admin** role. The 121 support team is also added with this role. On the **All Programs** page, the most recently created program is shown first.
+You are added to the program team of the new program with the **Program Admin** role. The 121 support team is also added with this role. <!-- VERIFY: the platform adds all users with the 121 "admin" flag; check that these are the 121 support team --> On the **All Programs** page, the most recently created program is shown first.
 
 Navigate to the following pages for instructions:
 

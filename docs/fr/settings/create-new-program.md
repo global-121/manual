@@ -27,7 +27,7 @@ Chaque fois qu'un nouveau programme commence, un utilisateur ayant les droits d'
 
 Une fois les 3 étapes terminées, vous accédez à la page [Aperçu des paramètres](../settings/settings-overview.md) pour finaliser la création de votre programme. Vous pouvez le faire immédiatement ou plus tard, tant que cela est fait avant le début de votre programme.
 
-Vous êtes ajouté à l'équipe du nouveau programme avec le rôle **Administrateur du programme**. L'équipe d'assistance 121 est aussi ajoutée avec ce rôle. Sur la page **Tous les programmes**, le programme créé le plus récemment s'affiche en premier.
+Vous êtes ajouté à l'équipe du nouveau programme avec le rôle **Administrateur du programme**. L'équipe d'assistance 121 est aussi ajoutée avec ce rôle. <!-- VERIFY: the platform adds all users with the 121 "admin" flag; check that these are the 121 support team --> Sur la page **Tous les programmes**, le programme créé le plus récemment s'affiche en premier.
 
 Accédez aux pages suivantes pour obtenir des instructions :
 
