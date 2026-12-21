@@ -16,7 +16,7 @@ Chaque fois qu'un nouveau programme commence, un utilisateur ayant les droits d'
 
 **Étape 1** : Ajoutez un nom de programme et une description de programme facultative.
 
-**Étape 2** : Ajoutez des informations générales pour définir les détails de votre programme. Vous pouvez également décider si vous souhaitez utiliser la **portée** et la **validation** dans ce programme. Plus d'informations sur la portée et la validation sont disponibles [ici](../settings/program-information.md).
+**Étape 2** : Ajoutez des informations générales pour définir les détails de votre programme. Vous pouvez également décider si vous souhaitez utiliser la **validation** dans ce programme. Plus d'informations sur la validation sont disponibles [ici](../settings/program-information.md).
 
 **Étape 3** : Spécifiez les détails financiers, tels que votre devise, la valeur de transfert fixe et le(s) PSF. La valeur de transfert fixe est obligatoire et doit être d'au moins 1.
 
@@ -26,6 +26,8 @@ Chaque fois qu'un nouveau programme commence, un utilisateur ayant les droits d'
     **Sélectionner votre PSF à l'étape 3 de la création du programme vous permet de vérifier les champs requis dans votre formulaire d'enregistrement** (dans la section Données d'enregistrement). La configuration du PSF en saisissant les identifiants dans la section Intégration FSP peut être effectuée ultérieurement, tant que cela est fait avant le premier paiement.
 
 Une fois les 3 étapes terminées, vous accédez à la page [Aperçu des paramètres](../settings/settings-overview.md) pour finaliser la création de votre programme. Vous pouvez le faire immédiatement ou plus tard, tant que cela est fait avant le début de votre programme.
+
+Vous êtes ajouté à l'équipe du nouveau programme avec le rôle **Administrateur du programme**. L'équipe d'assistance 121 est aussi ajoutée avec ce rôle. Sur la page **Tous les programmes**, le programme créé le plus récemment s'affiche en premier.
 
 Accédez aux pages suivantes pour obtenir des instructions :
 

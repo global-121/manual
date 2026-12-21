@@ -25,7 +25,7 @@ In the first table **:octicons-info-24: Basic information**, you will find the d
 
 ![Basic Program Information](../assets/img/settings-programinformation-updatebasicinformation2.png)
 
-In the **Basic Information** table, you can either enable **Use "validation" in this program** (1) or **Use "scope" in this program** (2). After saving, these settings are shown as **Enable validation** and **Enable scope**.
+In the **Basic Information** table, you can enable **Use "validation" in this program**. After saving, this setting is shown as **Enable validation**.
 
 #### 1. Use Validation in this program
 
@@ -43,7 +43,7 @@ The validation form consists of a set of verification questions that need to be 
 
 The **Scope** defines the specific grouping a user is associated with. For example, the Netherlands Red Cross has multiple local branches by region. Each of these branches has its own scope within the 121 platform. This ensures that users from a particular branch can only access data or registrations related to their own branch.
 
-If you’d like to set up scopes, our support team can assist you with the setup. You’ll need to provide the grouping you want to use. This will be integrated into your registration form to ensure that all data is correctly linked to the appropriate scope. Once configured, you’ll be able to assign scopes to individual users on the [program team page.](./programteam.md)
+Scope cannot be turned on or off in the program settings. If you’d like to set up scopes, our support team can assist you with the setup. You’ll need to provide the grouping you want to use. This will be integrated into your registration form to ensure that all data is correctly linked to the appropriate scope. Once configured, you’ll be able to assign scopes to individual users on the [program team page.](./programteam.md)
 
 ---
 
