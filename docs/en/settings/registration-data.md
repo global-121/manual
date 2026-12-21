@@ -5,7 +5,7 @@ hide:
 ---
 
 !!! Important "Who can perform actions on this page ?"
-    Program Admin can view, set up and update the integration between your Kobo form and the 121 platform, the registration questions and the de-duplication fields. Program Admin and CVA Manager can set up the full name of registrations. [Learn more about Roles & Permissions](../users/description-roles.md)
+    Program Admin can view, set up and update the integration between your Kobo form and the 121 platform, the registration questions and the de-duplication fields. Program Admin and CVA Manager can set up the full name of registrations and the access groups. [Learn more about Roles & Permissions](../users/description-roles.md)
 
 The 121 platform has an integration with KoboToolbox. If you use this tool for data collection, you can proceed with integrating your form to the program in 121. Registrations are then automatically added to 121 in real-time. Note that Red Cross Red Crescent National Societies can create their Kobo form via [IFRC server](https://kobo.ifrc.org/) for free. If you use another data collection tool, you can [import your registrations via Excel](../registration/registration-import-list.md).
 
@@ -18,6 +18,7 @@ You set up and manage the integration between your Kobo form and 121 on the **Re
 - [Manage your Kobo form integration](#manage-your-kobo-form-integration)
 - [Simplify question labels](#simplify-question-labels)
 - [Set up the full name](#set-up-the-full-name)
+- [Set up access groups](#set-up-access-groups)
 - [De-duplication](#de-duplication)
 - [View your registrations](#view-your-registrations)
 
@@ -182,6 +183,24 @@ On the **Full name setup** card, you select the field or fields from your form t
 
 !!! Note
     Only the Program Admin and the CVA Manager can change the name fields. If no field is selected, the card shows **No name field selected**, and the registrations table and the profile page show **Set up needed** instead of the name.
+
+## Set up access groups
+
+On the **Access groups** card, you choose the registration fields that limit which registrations a team member has access to, for example by location: province, city and neighbourhood. Each field is an access level. When you use more than one field, add them from the broadest to the narrowest. You can add up to four levels. Only dropdown fields (questions with fixed answer options) can be used. The card is also available if you do not use Kobo and import your registrations with Excel.
+
+- Navigate to the page **Registration data** under **Settings**;
+- On the **Access groups** card, click **:octicons-pencil-24: Edit**;
+- Under **Level 1:**, select a field in the **Select a field** list;
+- To add a narrower level, click **:material-plus: Add access level** and select a field;
+- To remove a level, click **:material-trash-can-outline:** next to it;
+- Click **:material-check: Save**.
+
+After saving, you can give each team member an access group on the [Program team page](./programteam.md#assign-access-groups).
+
+!!! Note
+    Only the Program Admin and the CVA Manager can change the access groups. If no field is selected, the card shows **Level 1: Select field by clicking on "Edit"**. If your program has no dropdown fields, the list shows **No dropdown fields available**.
+
+    You cannot move or remove a level that is used in the access group of a team member or of an uploaded file. Remove this access group from the team members first.
 
 ## De-duplication
 
