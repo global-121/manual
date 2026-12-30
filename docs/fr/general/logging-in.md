@@ -30,6 +30,8 @@ Si vous avez saisi une mauvaise adresse e-mail, cliquez sur **Revenir à la page
     - Après 5 tentatives incorrectes, le code est bloqué. Vous pouvez demander un nouveau code après 15 minutes.
     - Si vous ne recevez pas de code, vérifiez que vous avez utilisé **l'adresse e-mail de votre compte 121**. Pour des raisons de sécurité, la page de connexion n'indique pas si un compte existe pour une adresse e-mail.
 
+![Page de connexion avec code à usage unique](../assets/img/LoginPage.png)
+
 ![Page de connexion avec code à usage unique](../assets/img/LoginPageCode-FR.png)
 
 ---
@@ -45,8 +47,6 @@ Si vous **vous connectez pour la première fois**, vous aurez reçu vos identifi
 - Cliquez sur le bouton **Se connecter**.
 
 Pour vous connecter plutôt avec un code, cliquez sur **Se connecter avec un code à usage unique**.
-
-![Page de connexion](../assets/img/LoginPage.png)
 
 ---
 

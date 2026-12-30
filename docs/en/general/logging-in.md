@@ -28,6 +28,8 @@ If you entered the wrong email address, click **Go back to the previous page** t
     - After 5 wrong attempts, the code is blocked. You can request a new code after 15 minutes.
     - If you don't receive a code, check that you used **the email address of your 121 account**. For security reasons, the login page does not tell you whether an account exists for an email address.
 
+![Login page with one-time code](../assets/img/LoginPage.png)
+
 ![Login page with one-time code](../assets/img/LoginPageCode-EN.png)
 
 ---
@@ -43,8 +45,6 @@ If you are **logging in for the first time** you will have received your login d
 - Click the **Log in** button.
 
 To log in with a code instead, click **Log in with a one-time code instead**.
-
-![Login Page](../assets/img/LoginPage.png)
 
 ---
 
