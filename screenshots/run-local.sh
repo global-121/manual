@@ -24,12 +24,6 @@ while (( $# )); do
     fi
     shift 2
 done
-if [[ -n ${LOKALISE_PROJECT_ID:-} && -n ${LOKALISE_API_TOKEN:-} ]]; then
-    export NG_DOWNLOAD_TRANSLATIONS_AT_BUILD=true
-else
-    export NG_DOWNLOAD_TRANSLATIONS_AT_BUILD=false
-    echo "No Lokalise credentials configured; French UI labels cannot be verified."
-fi
 docker info --format '{{.OSType}}' >/dev/null
 
 cd "$(dirname "$0")/.."
@@ -42,14 +36,6 @@ compose=(
     --env-file "$platform/services/.env"
     -f "$platform/services/docker-compose.yml" -f "$manual/screenshots/local-compose.yml"
 )
-# Lokalise errors can contain the token, project ID or signed download URLs.
-portal_logs() {
-    local logs
-    logs=$("${compose[@]}" logs --tail=80 portal 2>&1)
-    [[ -z ${LOKALISE_API_TOKEN:-} ]] || logs=${logs//"$LOKALISE_API_TOKEN"/***}
-    [[ -z ${LOKALISE_PROJECT_ID:-} ]] || logs=${logs//"$LOKALISE_PROJECT_ID"/***}
-    sed -E 's#(https?://[^[:space:]?]+)\?[^[:space:]]*#\1?***#g' <<< "$logs"
-}
 started=false
 cleanup() {
     local status=$?
@@ -58,7 +44,7 @@ cleanup() {
         if (( status != 0 )); then
             "${compose[@]}" ps >&2 || true
             "${compose[@]}" logs --tail=80 121-service >&2 || true
-            portal_logs >&2 || true
+            "${compose[@]}" logs --tail=80 portal >&2 || true
         fi
         if ! "${compose[@]}" down --volumes --rmi local; then
             echo "Cleanup failed for Compose project $project; checkout retained at $platform." >&2
@@ -118,7 +104,6 @@ wait_for() {
 }
 
 portal=http://localhost:8088
-translated=$NG_DOWNLOAD_TRANSLATIONS_AT_BUILD
 started=true
 if $prepare; then
     "${compose[@]}" build 121-service mock-service
@@ -130,7 +115,6 @@ if $prepare; then
     mock_image=$(docker image inspect --format '{{.Id}}' "$project-mock-service")
     docker image save "$api_image" "$mock_image" | gzip -1 > "$bundle/services.tar.gz"
     "${compose[@]}" exec -T portal tar -C /tmp/platform -cf - interfaces/portal | gzip -1 > "$bundle/portal.tar.gz"
-    if $translated; then touch "$bundle/translated"; fi
     # Written last: marks the bundle as complete.
     printf '%s\n' "$api_image" "$mock_image" > "$bundle/images"
     exit 0
@@ -144,12 +128,6 @@ if [[ -n $bundle && -f $bundle/images ]]; then
     docker image tag "${images[1]}" "$project-mock-service"
     build=--no-build
     tar -xzf "$bundle/portal.tar.gz" -C "$platform"
-    if [[ -f $bundle/translated ]]; then
-        translated=true
-    else
-        translated=false
-        echo "The prepared portal has no Lokalise translations; French UI labels cannot be verified."
-    fi
 fi
 "${compose[@]}" up --detach "$build" --quiet-pull --wait --wait-timeout 300 \
     121db 121-redis mailpit azurite mock-service 121-service
@@ -163,12 +141,6 @@ curl --noproxy '*' --fail-with-body --silent --show-error --max-time 120 \
     "$api/api/scripts/reset?script=test-multiple&approverMode=demo"
 echo
 wait_for portal "$portal/en-GB/login" 300
-
-if $translated; then
-    mkdir -p screenshots/output
-    "${compose[@]}" cp portal:/tmp/platform/interfaces/portal/src/locale/messages.fr.xlf \
-        "screenshots/output/messages.$tag.fr.xlf"
-fi
 
 export NO_PROXY="localhost,127.0.0.1${NO_PROXY:+,$NO_PROXY}"
 export no_proxy=$NO_PROXY
