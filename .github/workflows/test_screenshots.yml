@@ -20,8 +20,16 @@ jobs:
   smoke:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      PLATFORM_TAG: ${{ inputs.tag || 'v26.12-2' }}
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: global-121/121-platform
+          ref: refs/tags/${{ env.PLATFORM_TAG }}
+          path: .platform-smoke
+          persist-credentials: false
       - uses: astral-sh/setup-uv@v7
         with:
           enable-cache: true
@@ -30,9 +38,8 @@ jobs:
           uv sync --locked --group screenshots
           uv run python -m playwright install --with-deps chromium
       - name: Capture login, registrations and payment approval
-        env:
-          PLATFORM_TAG: ${{ inputs.tag || 'v26.12-2' }}
         run: |
+          export SCREENSHOTS_PLATFORM_REPO="$GITHUB_WORKSPACE/.platform-smoke"
           bash screenshots/run-local.sh "$PLATFORM_TAG" \
             --only LoginPage.png --only RegistrationsPage.png \
             --only PaymentsPage.png --only ApprovePaymentFinal.png

@@ -59,10 +59,19 @@ trap 'exit 130' INT
 trap 'exit 143' TERM
 
 echo "Preparing 121 Platform $tag"
-git init --quiet "$platform"
-git -C "$platform" fetch --quiet --depth=1 \
-    https://github.com/global-121/121-platform.git "refs/tags/$tag"
-git -C "$platform" checkout --quiet --detach FETCH_HEAD
+if [[ -n ${SCREENSHOTS_PLATFORM_REPO:-} ]]; then
+    mkdir "$platform"
+    if ! git --no-lazy-fetch -C "$SCREENSHOTS_PLATFORM_REPO" \
+        archive "refs/tags/$tag" | tar -xf - -C "$platform"; then
+        echo "Cannot export $tag from the provisioned 121 Platform repository." >&2
+        exit 1
+    fi
+else
+    git init --quiet "$platform"
+    git -C "$platform" fetch --quiet --depth=1 \
+        https://github.com/global-121/121-platform.git "refs/tags/$tag"
+    git -C "$platform" checkout --quiet --detach FETCH_HEAD
+fi
 cp "$platform/services/.env.example" "$platform/services/.env"
 cp "$platform/interfaces/portal/.env.example" "$platform/interfaces/portal/.env"
 read -r node_version < "$platform/.node-version"

@@ -31,5 +31,7 @@ jobs:
           uv sync --locked --group screenshots
           uv run python -m playwright install --with-deps chromium
 
-      - name: Clone the 121 Platform source (to diff releases)
-        run: git clone --filter=blob:none https://github.com/global-121/121-platform.git /tmp/121-platform
+      - name: Clone the 121 Platform source (for diffs and local screenshots)
+        run: |
+          git clone https://github.com/global-121/121-platform.git /tmp/121-platform
+          echo "SCREENSHOTS_PLATFORM_REPO=/tmp/121-platform" >> "$GITHUB_ENV"

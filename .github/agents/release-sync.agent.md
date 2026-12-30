@@ -21,7 +21,7 @@ The issue body lists the release range, release notes, commits and changed porta
 
 ## 1. Understand the release
 
-The 121 Platform source is cloned at `/tmp/121-platform` (all tags). The range is `<since>...<tag>` from the issue.
+The 121 Platform source is cloned at `/tmp/121-platform` (all tags). Setup exports `SCREENSHOTS_PLATFORM_REPO` so the screenshot runner can read a tag from that clone without fetching during the agent session. The range is `<since>...<tag>` from the issue.
 
 - `git -C /tmp/121-platform log --oneline <since>..<tag>` lists the commits; PR numbers are in the titles.
 - `git -C /tmp/121-platform diff <since> <tag> -- interfaces/portal/src/locale/` shows changed UI text. Old and new `<source>` strings are the exact English labels; search the manual for the old ones.
