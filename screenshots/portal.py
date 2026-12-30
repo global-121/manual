@@ -6,7 +6,7 @@ Locators mirror the e2e page objects in global-121/121-platform (e2e/portal/page
 import time
 from urllib.parse import quote
 
-from playwright.sync_api import APIRequestContext, BrowserContext, Locator, Page, Playwright
+from playwright.sync_api import APIRequestContext, BrowserContext, Locator, Page, Playwright, expect
 
 LOCALE = "en-GB"
 PROGRAM_TITLE = "Multipurpose cash"
@@ -71,11 +71,12 @@ class Portal:
         """
         page = self.ctx.new_page()
         page.goto(f"{self.portal_url}/{LOCALE}/login")
+        email = page.get_by_label("E-mail")
         password_instead = page.get_by_role("button", name="Log in with password instead")
-        page.get_by_label("E-mail").or_(password_instead).first.wait_for()
+        email.fill(username)
         if password_instead.is_visible():
             password_instead.click()
-        page.get_by_label("E-mail").fill(username)
+            expect(email).to_have_value(username)
         page.get_by_label("Password").fill(password)
         with page.expect_response(lambda r: r.url.endswith("/users/login")) as resp:
             page.get_by_role("button", name="Log in", exact=True).click()

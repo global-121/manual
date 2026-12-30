@@ -43,32 +43,37 @@
 ### Screenshots
 
 Portal screenshots in `overrides/assets/img` can be regenerated with [Playwright](https://playwright.dev/python/).
-Each image has a scenario in `screenshots/scenarios.py` that drives the 121 Portal into the state shown.
+Run `uv run --locked --group screenshots python -m screenshots --list` to see which images have scenarios.
 
-- Install the browser (once):
+**Recommended: run a disposable 121 instance at the release tag.** Use macOS, Linux, or Ubuntu WSL with Docker Desktop's WSL integration enabled.
+Start Docker with Compose 2.24.4 or newer and install the browser once:
 
-  ```sh
-  uv sync --group screenshots
-  uv run python -m playwright install chromium
-  ```
+```sh
+uv sync --locked --group screenshots
+uv run python -m playwright install chromium
+```
 
-- Copy `example.env` to `.env` and fill in the portal/API URLs and a login (the `.env` file is git-ignored).
+On a fresh Linux or WSL install, add `--with-deps` to the browser install command. Then capture the required images together:
 
-- Take the screenshots (written to `screenshots/output/`, also git-ignored), then compare them with the existing images and copy over the ones you want to update:
+```sh
+bash screenshots/run-local.sh v26.12-2 --only RegistrationsPage.png --only PaymentsPage.png
+```
 
-  ```sh
-  uv run --env-file .env python -m screenshots
-  uv run --env-file .env python -m screenshots --only RegistrationsPage.png --only PaymentsPage.png
-  uv run --env-file .env python -m screenshots --list
-  ```
+Leave out `--only` to run all scenarios. The runner needs ports 3000 and 8088 free. It starts the tagged portal and API on localhost,
+uses synthetic accounts and mock integrations, creates the "Multipurpose cash" demo program, then removes its containers and volumes.
+Review the images in `screenshots/output/` before replacing any existing images. GIFs and images without scenarios still need manual capture.
 
-- The screenshots use one fixed demo program, "Multipurpose cash". To create it (or bring it back to its expected state), add `--seed`.
-  This **writes to the target environment**: it creates the program once and afterwards only restores the same registrations, statuses and payments. Only use it on a test environment.
-  Payments need a second account as approver (`APPROVER_USERNAME_121`/`APPROVER_PASSWORD_121`), because the platform does not allow you to approve your own payments.
+**French UI labels:** optionally supply `LOKALISE_PROJECT_ID` and a read-only `LOKALISE_API_TOKEN` in the environment.
+The runner downloads current translations for the tagged build and copies the French XLIFF to `screenshots/output/messages.<tag>.fr.xlf`.
+This is not a historical snapshot of what shipped with the release. Without credentials, English capture still works,
+but mock translations must not be used to verify French labels.
 
-- E-mail addresses that do not end in `@example.org` are masked in the screenshots.
+**Existing test instance (maintainers only):** copy `example.env` to `.env`, fill in the portal/API URLs and test credentials, then run
+`uv run --env-file .env python -m screenshots --only RegistrationsPage.png`. Add `--seed` only on a test instance you can modify.
+Payments require a separate approver account. E-mail addresses outside `example.org` are masked in output.
 
-- Certificate verification stays enabled by default. In Copilot's test environment, the setup workflow sets `SCREENSHOTS_IGNORE_HTTPS_ERRORS=1` because Chromium may not trust the firewall proxy's certificate. This applies to all screenshot browser and API sessions and logs a warning. For a test-only manual retry, use `--ignore-https-errors`; never use this option against production.
+Certificate verification stays enabled by default for HTTPS targets. Use `--ignore-https-errors` only for an explicitly trusted test environment
+behind a proxy with an untrusted certificate, never for production.
 
 ## Deployment notes
 
@@ -98,4 +103,5 @@ If you have questions or concerns, please contact the maintainers.
 
 - Enable Copilot cloud agent for this repository. The agent and `.github/workflows/copilot-setup-steps.yml` only work once they are on `main`.
 - Add an Actions secret `COPILOT_ASSIGN_TOKEN`: a fine-grained personal access token of a user with a Copilot license, for this repository, with read access to metadata and read/write access to actions, contents, issues and pull requests. Without it, the issue is created unassigned; assign it to Copilot and pick the `release-sync` agent by hand.
-- Optional, to let Copilot regenerate screenshots: add `PORTAL_URL_121`, `API_URL_121`, `USERNAME_121` and `PASSWORD_121` (and `APPROVER_USERNAME_121`/`APPROVER_PASSWORD_121`, so Copilot can re-create the demo payments with `--seed` after the test environment is reset) under **Settings > Secrets and variables > Agents**, and add the portal and API hosts to the custom allowlist under **Settings > Copilot > Internet access**. Only use a test environment such as staging. -->
+- Copilot runs screenshots on localhost. Once the local runner is confirmed in Copilot, retire the old staging URLs and credentials under **Settings > Secrets and variables > Agents** and remove the staging hosts from the custom allowlist if no other workflow uses them.
+- Optional for French UI labels: add `LOKALISE_PROJECT_ID` (variable) and a read-only `LOKALISE_API_TOKEN` (secret) under **Settings > Secrets and variables > Agents**. Allow only the required Lokalise download hosts under **Settings > Copilot > Internet access** if blocked. -->

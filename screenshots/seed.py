@@ -152,7 +152,7 @@ MINIMAL_PDF = (
 )
 
 
-def seed(portal: Portal, approver: APIRequestContext | None) -> int:
+def seed(portal: Portal, approver: APIRequestContext | None, *, local_fixture: bool = False) -> int:
     """Create the demo program if needed and bring it to its expected state.
 
     Only touches the demo program. Payments are skipped without an approver, because
@@ -161,11 +161,17 @@ def seed(portal: Portal, approver: APIRequestContext | None) -> int:
     Args:
         portal: Logged-in admin session.
         approver: API session of a second user who approves the demo payments, or None.
+        local_fixture: Assign the synthetic admin a role that can seed registrations and payments
+            on the newly created local program. Do not assign roles to the seed account elsewhere.
 
     Returns:
         The id of the demo program.
     """
+    if local_fixture and approver is None:
+        raise RuntimeError("local fixture requires a separate approver account")
+
     pid = portal.find_program()
+    created_program = pid is None
     if pid is None:
         created = portal.api("POST", "/programs", data=PROGRAM)
         pid = created["id"]
@@ -174,6 +180,8 @@ def seed(portal: Portal, approver: APIRequestContext | None) -> int:
         logger.info("seed: reusing program %s '%s'", pid, PROGRAM_TITLE)
     portal.program_id = pid
 
+    if created_program and local_fixture and approver is not None:
+        _assign_fixture_admin(portal, approver)
     _program(portal)
     _fsp(portal)
     _access_group_levels(portal)
@@ -190,6 +198,22 @@ def seed(portal: Portal, approver: APIRequestContext | None) -> int:
         _payments(portal, approver)
     _reconciliation(portal)
     return pid
+
+
+def _assign_fixture_admin(portal: Portal, approver: APIRequestContext) -> None:
+    """Bootstrap the synthetic admin's demo-program role with a second authorized account."""
+    admin_id = portal.api("GET", "/users/current")["user"]["id"]
+    approver_id = portal.api("GET", "/users/current", session=approver)["user"]["id"]
+    approver_path = f"program:/users/{approver_id}"
+    # A user cannot edit their own role. Use the fixture approver temporarily as Program Admin.
+    portal.api("PUT", approver_path, data={"roles": ["program-admin"], "scope": ""})
+    portal.api(
+        "PUT",
+        f"program:/users/{admin_id}",
+        session=approver,
+        data={"roles": ["development-admin"], "scope": ""},
+    )
+    portal.api("DELETE", approver_path, data={"rolesToDelete": ["program-admin"]})
 
 
 def _approval_threshold(portal: Portal, approver: APIRequestContext) -> None:
