@@ -43,8 +43,15 @@ jobs:
       - name: Prepare the latest release build for screenshots
         env:
           GH_TOKEN: ${{ github.token }}
+          # Agents secrets and variables; empty when this workflow runs outside a Copilot session.
+          LOKALISE_API_TOKEN: ${{ secrets.LOKALISE_API_TOKEN }}
+          LOKALISE_PROJECT_ID: ${{ vars.LOKALISE_PROJECT_ID }}
         run: |
           tag=$(gh api repos/global-121/121-platform/releases/latest --jq .tag_name)
           export SCREENSHOTS_PREBUILT_DIR="$RUNNER_TEMP/121-screenshot-images"
-          bash screenshots/run-local.sh "$tag" --prepare
+          if ! bash screenshots/run-local.sh "$tag" --prepare; then
+            [[ -n $LOKALISE_API_TOKEN && -n $LOKALISE_PROJECT_ID ]] || exit 1
+            echo "::warning::Preparation with Lokalise failed; retrying without translations."
+            env -u LOKALISE_API_TOKEN bash screenshots/run-local.sh "$tag" --prepare
+          fi
           echo "SCREENSHOTS_PREBUILT_DIR=$SCREENSHOTS_PREBUILT_DIR" >> "$GITHUB_ENV"
