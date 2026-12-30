@@ -190,6 +190,9 @@ On the **Access groups** card, you choose the registration fields that limit whi
 
 - Navigate to the page **Registration data** under **Settings**;
 - On the **Access groups** card, click **:octicons-pencil-24: Edit**;
+
+![Access groups card with the Edit button](../assets/img/settings-accessgroups.png)
+
 - Under **Level 1:**, select a field in the **Select a field** list;
 - To add a narrower level, click **:material-plus: Add access level** and select a field;
 - To remove a level, click **:material-trash-can-outline:** next to it;

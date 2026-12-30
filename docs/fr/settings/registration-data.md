@@ -204,6 +204,9 @@ Sur la carte **Access groups**, vous choisissez les champs d'enregistrement qui 
 
 - Accédez à la page **Données d'enregistrement** sous **Paramètres** ;
 - Sur la carte **Access groups**, cliquez sur **:octicons-pencil-24: Modifier** ;
+
+![Carte des groupes d'accès avec le bouton Modifier](../assets/img/settings-accessgroups.png)
+
 - Sous **Level 1:**, sélectionnez un champ dans la liste **Select a field** ;
 - Pour ajouter un niveau plus restreint, cliquez sur **:material-plus: Add access level** et sélectionnez un champ ;
 - Pour supprimer un niveau, cliquez sur **:material-trash-can-outline:** à côté de celui-ci ;
