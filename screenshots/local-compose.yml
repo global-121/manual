@@ -34,9 +34,7 @@ services:
       NG_PRODUCTION: "true"
       NG_URL_121_SERVICE_API: http://localhost:3000/api
       USE_SSO_AZURE_ENTRA: "false"
-      NG_DOWNLOAD_TRANSLATIONS_AT_BUILD: ${NG_DOWNLOAD_TRANSLATIONS_AT_BUILD:-false}
-      LOKALISE_PROJECT_ID: ${LOKALISE_PROJECT_ID:-}
-      LOKALISE_API_TOKEN: ${LOKALISE_API_TOKEN:-}
+      NG_DOWNLOAD_TRANSLATIONS_AT_BUILD: "false"
     command:
       - sh
       - -ec
@@ -44,16 +42,12 @@ services:
         cp -R /source /tmp/platform
         cd /tmp/platform/interfaces/portal
         if [ ! -d node_modules ]; then
-          (
-            unset LOKALISE_PROJECT_ID LOKALISE_API_TOKEN
-            if ! npm ci; then
-              echo "Portal dependency installation failed; retrying once." >&2
-              npm ci
-            fi
-          )
+          if ! npm ci; then
+            echo "Portal dependency installation failed; retrying once." >&2
+            npm ci
+          fi
         fi
         if [ ! -d www ]; then
           npm run build:production
         fi
-        unset LOKALISE_PROJECT_ID LOKALISE_API_TOKEN
         exec ./node_modules/.bin/swa start ./www --host 0.0.0.0 --port 8088
