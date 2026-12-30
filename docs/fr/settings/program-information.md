@@ -25,7 +25,7 @@ Dans le premier tableau **:octicons-info-24: Informations de base**, vous trouve
 
 ![Informations de base sur le programme](../assets/img/settings-programinformation-updatebasicinformation2.png)
 
-Dans le tableau **Informations de base**, vous pouvez activer soit **Utilisez la « validation » dans ce programme** (1), soit **Utilisez « scope » dans ce programme** (2). Après la sauvegarde, ces paramètres s'affichent sous les noms **Activer la validation** et **Activer le périmètre (scope)**.
+Dans le tableau **Informations de base**, vous pouvez activer **Utilisez la « validation » dans ce programme**. Après la sauvegarde, ce paramètre s'affiche sous le nom **Activer la validation**.
 
 #### 1. Utiliser la validation dans ce programme
 
@@ -43,7 +43,7 @@ Le formulaire de validation comprend un ensemble de questions de vérification q
 
 La **Portée** définit le groupe spécifique auquel un utilisateur est associé. Par exemple, la Croix-Rouge néerlandaise peut avoir plusieurs antennes locales par région. Chacune de ces antennes a sa propre portée dans la plateforme 121. Cela garantit que les utilisateurs d'une antenne ne peuvent accéder qu'aux données ou enregistrements liés à leur propre branche.
 
-Si vous souhaitez configurer des portées, notre équipe de support peut vous aider. Vous devrez fournir la liste de groupements que vous souhaitez utiliser. Ceux-ci seront intégrés à votre formulaire d'enregistrement afin de garantir que toutes les données sont correctement liées à la portée appropriée. Une fois configurées, vous pourrez attribuer des portées aux utilisateurs individuels sur la page [Équipe du programme](./programteam.md).
+La portée ne peut pas être activée ou désactivée dans les paramètres du programme. Si vous souhaitez configurer des portées, notre équipe de support peut vous aider. Vous devrez fournir la liste de groupements que vous souhaitez utiliser. Ceux-ci seront intégrés à votre formulaire d'enregistrement afin de garantir que toutes les données sont correctement liées à la portée appropriée. Une fois configurées, vous pourrez attribuer des portées aux utilisateurs individuels sur la page [Équipe du programme](./programteam.md).
 
 ---
 

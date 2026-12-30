@@ -962,6 +962,18 @@ def full_name_card(portal: Portal) -> Locator:
     return Portal.clip_around(full_name)
 
 
+def access_groups_card(portal: Portal) -> Locator:
+    """Access groups card on the registration data page, with 'Edit' highlighted."""
+    page = settings("registration-data")(portal)
+    access_groups = page.get_by_test_id("access-groups-card")
+    page.get_by_test_id("access-groups-card-configured-levels").wait_for()
+    page.wait_for_timeout(400)
+    # The card is below the fold; clip_around only covers the viewport.
+    full_height(page)
+    Portal.highlight(page.get_by_test_id("access-groups-card-edit-button"))
+    return Portal.clip_around(access_groups)
+
+
 def link_kobo_dialog(portal: Portal) -> Locator:
     """Link with KoboToolbox dialog on the registration data page."""
     page = settings("registration-data")(portal)
@@ -1276,6 +1288,11 @@ SCENARIOS = [
         "settings-fullnamesetup.png",
         "Full name setup card, 'Edit' highlighted",
         full_name_card,
+    ),
+    Scenario(
+        "settings-accessgroups.png",
+        "Access groups card, 'Edit' highlighted",
+        access_groups_card,
     ),
     Scenario("settings-programteampng.png", "Add user to team dialog", add_user_to_team),
     Scenario(

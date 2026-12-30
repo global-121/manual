@@ -94,7 +94,7 @@ Team members should be removed from the program team if they no longer work with
 
 ### Assign access groups
 
-Access groups limit the registrations a team member can see and update. They are based on registration data with fixed answer options, for example region and district. A program can have up to four levels, from the broadest to the narrowest. The 121 support team sets up the access group levels of your program. <!-- VERIFY: who sets up the access group levels (the portal tooltip says "Access groups are defined in the Registration data section of settings", but the portal has no screen for this in v26.11-2) -->
+Access groups limit the registrations a team member can see and update. They are based on registration data with fixed answer options, for example region and district. A program can have up to four levels, from the broadest to the narrowest. The Program Admin or the CVA Manager sets up the access group levels of your program on the [Registration data page](./registration-data.md#set-up-access-groups).
 
 When access groups are set up, the **Add user to team** and **Edit user** windows have an **Access group** section, with one field per level (**Level 1:**, **Level 2:**, ...).
 
@@ -114,7 +114,7 @@ The program team table shows the access group of each team member in the **Acces
 Users with an access group only see and update the registrations of their access group. The registration profile shows the **Access group** of each registration. On the **Files** tab of the Monitoring page, these users only see the files uploaded by users of their own access group or of a narrower one within it.
 
 !!! Important "Rules for access groups"
-    - Users with the Admin role always have access to all registrations. Their access group cannot be changed.
+    - Users with the Development Admin role always have access to all registrations. Their access group cannot be changed.
     - You cannot change your own access group. Ask another Program Admin or Program Team Manager to do this.
     - Approvers approve payments for the whole program, so they cannot have an access group. See [Payment approval](./payment-approval.md).
 

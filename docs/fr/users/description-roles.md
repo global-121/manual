@@ -45,7 +45,7 @@ Lorsque vous ajoutez un utilisateur à l'équipe de votre programme, vous choisi
 | **Approbateur** | Approve payments | Consulte les enregistrements et les paiements et exporte les instructions de paiement. Destiné aux utilisateurs qui approuvent les paiements. |
 | **Responsable de l'équipe du programme** | Program Team Manager | Gère l'équipe du programme et attribue les rôles et les groupes d'accès. Consulte les enregistrements (sans données personnelles) et les paiements. |
 
-Votre plateforme 121 dispose aussi de deux rôles techniques pour l'intégration Kobo : **Only CREATE registrations** et **Only UPDATE registrations**. Ils sont utilisés par les comptes qui connectent Kobo à 121. Ne les attribuez pas aux personnes de votre équipe. Les rôles standard et leurs permissions sont les mêmes dans chaque plateforme 121 et ne peuvent pas être modifiés. Votre organisation peut aussi avoir d'autres rôles configurés sur demande. Si vous avez des questions sur la configuration des rôles et des permissions dans votre plateforme 121, contactez l'équipe d'assistance 121. Dans vos programmes, vous verrez également l'équipe 121 ajoutée avec le rôle Admin. Ce rôle nous permet de fournir l'assistance nécessaire. Nous n'apportons jamais de modifications à votre programme sans votre autorisation explicite.
+Votre plateforme 121 dispose aussi de deux rôles techniques pour l'intégration Kobo : **Only CREATE registrations** et **Only UPDATE registrations**. Ils sont utilisés par les comptes qui connectent Kobo à 121. Ne les attribuez pas aux personnes de votre équipe. Les rôles standard et leurs permissions sont les mêmes dans chaque plateforme 121 et ne peuvent pas être modifiés. Votre organisation peut aussi avoir d'autres rôles configurés sur demande. Si vous avez des questions sur la configuration des rôles et des permissions dans votre plateforme 121, contactez l'équipe d'assistance 121. Dans vos programmes, vous verrez également l'équipe 121 ajoutée avec le rôle Administrateur du programme. Ce rôle nous permet de fournir l'assistance nécessaire. Le rôle **Development Admin** est réservé à l'équipe de développement 121. <!-- VERIFY: is the Development Admin role (renamed from Admin in v26.12-2) still assigned to 121 team members in programs, or only kept for development? --> Nous n'apportons jamais de modifications à votre programme sans votre autorisation explicite.
 
 ### Permissions par rôle
 
@@ -56,6 +56,7 @@ Votre plateforme 121 dispose aussi de deux rôles techniques pour l'intégration
 | Configurer l'intégration PSF | :octicons-check-circle-fill-24:{.yes} | | | | | |
 | Lier le formulaire Kobo, modifier les questions d'enregistrement et les champs de dédoublonnage | :octicons-check-circle-fill-24:{.yes} | | | | | |
 | Configurer le nom complet des enregistrements | :octicons-check-circle-fill-24:{.yes} | :octicons-check-circle-fill-24:{.yes} | | | | |
+| Configurer les groupes d'accès | :octicons-check-circle-fill-24:{.yes} | :octicons-check-circle-fill-24:{.yes} | | | | |
 | Consulter l'équipe du programme | :octicons-check-circle-fill-24:{.yes} | :octicons-check-circle-fill-24:{.yes} | | | | |
 | Gérer l'équipe du programme et attribuer les rôles et les groupes d'accès | :octicons-check-circle-fill-24:{.yes} | | | | | |
 | Configurer l'approbation des paiements | :octicons-check-circle-fill-24:{.yes} | | | | | |

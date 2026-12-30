@@ -106,7 +106,7 @@ Les membres de l'équipe doivent être retirés du programme s'ils ne travaillen
 
 ### Attribuer des groupes d'accès
 
-Les groupes d'accès limitent les enregistrements qu'un membre de l'équipe peut voir et mettre à jour. Ils sont basés sur des données d'enregistrement avec des options de réponse fixes, par exemple la région et le district. Un programme peut avoir jusqu'à quatre niveaux, du plus large au plus restreint. L'équipe de soutien 121 configure les niveaux de groupes d'accès de votre programme. <!-- VERIFY: who sets up the access group levels (the portal tooltip says "Access groups are defined in the Registration data section of settings", but the portal has no screen for this in v26.11-2) -->
+Les groupes d'accès limitent les enregistrements qu'un membre de l'équipe peut voir et mettre à jour. Ils sont basés sur des données d'enregistrement avec des options de réponse fixes, par exemple la région et le district. Un programme peut avoir jusqu'à quatre niveaux, du plus large au plus restreint. L'administrateur du programme ou le responsable CVA configure les niveaux de groupes d'accès de votre programme sur la [page Données d'enregistrement](./registration-data.md#configurer-les-groupes-dacc%C3%A8s).
 
 Lorsque des groupes d'accès sont configurés, les fenêtres **Ajouter un utilisateur à l'équipe** et **Modifier l'utilisateur** ont une section **Groupe d'accès**, avec un champ par niveau (**Niveau 1 :**, **Niveau 2 :**, ...). <!-- VERIFY: French portal labels "Modifier l'utilisateur", "Groupe d'accès", "Niveau 1 :" and "Tous" are not verified against the French locale -->
 
@@ -125,7 +125,7 @@ Le tableau de l'équipe du programme affiche le groupe d'accès de chaque membre
 Les utilisateurs qui ont un groupe d'accès ne voient et ne mettent à jour que les enregistrements de leur groupe d'accès. Le profil d'enregistrement affiche le **Groupe d'accès** de chaque enregistrement. Dans l'onglet **Fichiers** de la page Suivi, ces utilisateurs ne voient que les fichiers téléchargés par des utilisateurs de leur propre groupe d'accès ou d'un groupe plus restreint au sein de celui-ci.
 
 !!! Important "Règles pour les groupes d'accès"
-    - Les utilisateurs ayant le rôle Admin ont toujours accès à tous les enregistrements. Leur groupe d'accès ne peut pas être modifié.
+    - Les utilisateurs ayant le rôle Development Admin ont toujours accès à tous les enregistrements. Leur groupe d'accès ne peut pas être modifié.
     - Vous ne pouvez pas modifier votre propre groupe d'accès. Demandez à un autre administrateur du programme ou responsable de l'équipe du programme de le faire.
     - Les approbateurs approuvent les paiements pour l'ensemble du programme : ils ne peuvent donc pas avoir de groupe d'accès. Voir [Approbation des paiements](./payment-approval.md).
 
