@@ -64,14 +64,14 @@ uses synthetic accounts and mock integrations, creates the "Multipurpose cash" d
 Review the images in `screenshots/output/` before replacing any existing images. GIFs and images without scenarios still need manual capture.
 
 Copilot's setup workflow builds and saves the latest 121 release (API, mock service and portal), before the agent's firewall starts.
-It includes the Lokalise translations if the credentials are configured and the download works; otherwise only the English UI is usable. The runner loads that build for the matching release
-instead of installing or building anything in the agent session.
+The runner loads that build for the matching release instead of installing or building anything in the agent session.
+Screenshot capture uses the English UI and does not need Lokalise credentials.
 Use a fresh agent session after setup changes. Older tags can still require dependency downloads; if those are blocked, run the capture locally.
 
-**French UI labels:** optionally supply `LOKALISE_PROJECT_ID` and a read-only `LOKALISE_API_TOKEN` in the environment.
-The runner downloads current translations for the tagged build and copies the French XLIFF to `screenshots/output/messages.<tag>.fr.xlf`.
-This is not a historical snapshot of what shipped with the release. Without credentials, English capture still works,
-but mock translations must not be used to verify French labels.
+**French UI labels:** the [release-sync agent](.github/agents/release-sync.agent.md#4-mirror-every-change-in-french)
+looks up the needed message IDs from the tagged portal in the Lokalise Keys API using `LOKALISE_PROJECT_ID` and a read-only
+`LOKALISE_API_TOKEN`. Results reflect current Lokalise wording, not necessarily what shipped with the release.
+If a lookup is unavailable or inconclusive, the agent marks the label as unverified. It does not need a full export.
 
 **Existing test instance (maintainers only):** copy `example.env` to `.env`, fill in the portal/API URLs and test credentials, then run
 `uv run --env-file .env python -m screenshots --only RegistrationsPage.png`. Add `--seed` only on a test instance you can modify.
@@ -109,4 +109,4 @@ If you have questions or concerns, please contact the maintainers.
 - Enable Copilot cloud agent for this repository. The agent and `.github/workflows/copilot-setup-steps.yml` only work once they are on `main`.
 - Add an Actions secret `COPILOT_ASSIGN_TOKEN`: a fine-grained personal access token of a user with a Copilot license, for this repository, with read access to metadata and read/write access to actions, contents, issues and pull requests. Without it, the issue is created unassigned; assign it to Copilot and pick the `release-sync` agent by hand.
 - Copilot runs screenshots on localhost. Once the local runner is confirmed in Copilot, retire the old staging URLs and credentials under **Settings > Secrets and variables > Agents** and remove the staging hosts from the custom allowlist if no other workflow uses them.
-- Optional for French UI labels: add `LOKALISE_PROJECT_ID` (variable) and a read-only `LOKALISE_API_TOKEN` (secret) under **Settings > Secrets and variables > Agents**. They are used during setup, before the firewall starts, so no Lokalise hosts need to be allowed. -->
+- Optional for French UI labels: add `LOKALISE_PROJECT_ID` (variable) and a read-only `LOKALISE_API_TOKEN` (secret) under **Settings > Secrets and variables > Agents**. Allow `api.lokalise.com` under **Settings > Copilot > Internet access** for the agent's key lookups. -->
