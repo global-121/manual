@@ -12,6 +12,10 @@ if [[ $# == 1 && $1 == --prepare ]]; then
     prepare=true
     shift
     unset LOKALISE_PROJECT_ID LOKALISE_API_TOKEN
+    if [[ -z ${SCREENSHOTS_PREBUILT_DIR:-} || -z ${SCREENSHOTS_PLATFORM_REPO:-} ]]; then
+        echo "--prepare requires SCREENSHOTS_PREBUILT_DIR and SCREENSHOTS_PLATFORM_REPO." >&2
+        exit 2
+    fi
 fi
 selectors=("$@")
 while (( $# )); do
@@ -67,7 +71,12 @@ trap 'exit 130' INT
 trap 'exit 143' TERM
 
 echo "Preparing 121 Platform $tag"
+bundle=
 if [[ -n ${SCREENSHOTS_PLATFORM_REPO:-} ]]; then
+    if [[ -n ${SCREENSHOTS_PREBUILT_DIR:-} ]]; then
+        commit=$(git --no-lazy-fetch -C "$SCREENSHOTS_PLATFORM_REPO" rev-parse "refs/tags/$tag^{commit}")
+        bundle=$SCREENSHOTS_PREBUILT_DIR/$tag-$commit
+    fi
     mkdir "$platform"
     if ! git --no-lazy-fetch -C "$SCREENSHOTS_PLATFORM_REPO" \
         archive "refs/tags/$tag" | tar -xf - -C "$platform"; then
@@ -90,10 +99,24 @@ export GLOBAL_121_VERSION=$tag
 
 started=true
 if $prepare; then
-    "${compose[@]}" build 121-service
+    "${compose[@]}" build 121-service mock-service
+    mkdir -p "$bundle"
+    api_image=$(docker image inspect --format '{{.Id}}' "$project-121-service")
+    mock_image=$(docker image inspect --format '{{.Id}}' "$project-mock-service")
+    docker image save "$api_image" "$mock_image" | gzip -1 > "$bundle/services.tar.gz"
+    printf '%s\n' "$api_image" "$mock_image" > "$bundle/images"
     exit 0
 fi
-"${compose[@]}" up --detach --build --quiet-pull --wait --wait-timeout 300 \
+build=--build
+if [[ -n $bundle && -d $bundle ]]; then
+    echo "Loading prepared service images for $tag"
+    mapfile -t images < "$bundle/images"
+    docker image load --input "$bundle/services.tar.gz"
+    docker image tag "${images[0]}" "$project-121-service"
+    docker image tag "${images[1]}" "$project-mock-service"
+    build=--no-build
+fi
+"${compose[@]}" up --detach "$build" --quiet-pull --wait --wait-timeout 300 \
     121db 121-redis mailpit azurite mock-service 121-service
 api=http://localhost:3000
 portal=http://localhost:8088

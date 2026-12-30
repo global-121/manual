@@ -22,6 +22,7 @@ jobs:
     timeout-minutes: 20
     env:
       PLATFORM_TAG: ${{ inputs.tag || 'v26.12-2' }}
+      SCREENSHOTS_PLATFORM_REPO: ${{ github.workspace }}/.platform-smoke
     steps:
       - uses: actions/checkout@v7
       - uses: actions/checkout@v7
@@ -37,12 +38,18 @@ jobs:
           bash -n screenshots/run-local.sh
           uv sync --locked --group screenshots
           uv run python -m playwright install --with-deps chromium
-      - name: Capture login, registrations and payment approval
+      - name: Prepare tagged service images
         run: |
-          export SCREENSHOTS_PLATFORM_REPO="$GITHUB_WORKSPACE/.platform-smoke"
+          export SCREENSHOTS_PREBUILT_DIR="$RUNNER_TEMP/121-screenshot-images"
+          bash screenshots/run-local.sh "$PLATFORM_TAG" --prepare
+          echo "SCREENSHOTS_PREBUILT_DIR=$SCREENSHOTS_PREBUILT_DIR" >> "$GITHUB_ENV"
+      - name: Capture login, registrations and payment approval
+        shell: bash
+        run: |
           bash screenshots/run-local.sh "$PLATFORM_TAG" \
             --only LoginPage.png --only RegistrationsPage.png \
-            --only PaymentsPage.png --only ApprovePaymentFinal.png
+            --only PaymentsPage.png --only ApprovePaymentFinal.png | tee "$RUNNER_TEMP/screenshot-smoke.log"
+          grep -Fx "Loading prepared service images for $PLATFORM_TAG" "$RUNNER_TEMP/screenshot-smoke.log"
           for image in LoginPage RegistrationsPage PaymentsPage ApprovePaymentFinal; do
             test -s "screenshots/output/$image.png"
           done
