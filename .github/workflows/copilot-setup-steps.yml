@@ -8,9 +8,13 @@ on:
   push:
     paths:
       - .github/workflows/copilot-setup-steps.yml
+      - screenshots/run-local.sh
+      - screenshots/local-compose.yml
   pull_request:
     paths:
       - .github/workflows/copilot-setup-steps.yml
+      - screenshots/run-local.sh
+      - screenshots/local-compose.yml
 
 jobs:
   # The job MUST be called `copilot-setup-steps`.
@@ -35,3 +39,11 @@ jobs:
         run: |
           git clone https://github.com/global-121/121-platform.git /tmp/121-platform
           echo "SCREENSHOTS_PLATFORM_REPO=/tmp/121-platform" >> "$GITHUB_ENV"
+
+      - name: Cache the latest release service build for screenshots
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh api repos/global-121/121-platform/releases/latest --jq .tag_name)
+          # Install locked dependencies (including SheetJS) during setup, not in the agent session.
+          bash screenshots/run-local.sh "$tag" --prepare
