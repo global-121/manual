@@ -63,8 +63,9 @@ Leave out `--only` to run all scenarios. The runner needs ports 3000 and 8088 fr
 uses synthetic accounts and mock integrations, creates the "Multipurpose cash" demo program, then removes its containers and volumes.
 Review the images in `screenshots/output/` before replacing any existing images. GIFs and images without scenarios still need manual capture.
 
-Copilot's setup workflow builds and saves the latest 121 release's service images, including the locked SheetJS dependency.
-The runner loads those images for the matching release instead of rebuilding them in the agent session.
+Copilot's setup workflow builds and saves the latest 121 release (API, mock service and portal), before the agent's firewall starts.
+It includes the Lokalise translations if the credentials are available during setup. The runner loads that build for the matching release
+instead of installing or building anything in the agent session.
 Use a fresh agent session after setup changes. Older tags can still require dependency downloads; if those are blocked, run the capture locally.
 
 **French UI labels:** optionally supply `LOKALISE_PROJECT_ID` and a read-only `LOKALISE_API_TOKEN` in the environment.

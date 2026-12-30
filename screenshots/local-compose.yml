@@ -43,13 +43,17 @@ services:
       - |
         cp -R /source /tmp/platform
         cd /tmp/platform/interfaces/portal
-        (
-          unset LOKALISE_PROJECT_ID LOKALISE_API_TOKEN
-          if ! npm ci; then
-            echo "Portal dependency installation failed; retrying once." >&2
-            npm ci
-          fi
-        )
-        npm run build:production
+        if [ ! -d node_modules ]; then
+          (
+            unset LOKALISE_PROJECT_ID LOKALISE_API_TOKEN
+            if ! npm ci; then
+              echo "Portal dependency installation failed; retrying once." >&2
+              npm ci
+            fi
+          )
+        fi
+        if [ ! -d www ]; then
+          npm run build:production
+        fi
         unset LOKALISE_PROJECT_ID LOKALISE_API_TOKEN
         exec ./node_modules/.bin/swa start ./www --host 0.0.0.0 --port 8088
