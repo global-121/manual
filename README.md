@@ -64,7 +64,7 @@ uses synthetic accounts and mock integrations, creates the "Multipurpose cash" d
 Review the images in `screenshots/output/` before replacing any existing images. GIFs and images without scenarios still need manual capture.
 
 Copilot's setup workflow builds and saves the latest 121 release (API, mock service and portal), before the agent's firewall starts.
-It includes the Lokalise translations if the credentials are available during setup. The runner loads that build for the matching release
+It includes the Lokalise translations if the credentials are configured and the download works; otherwise only the English UI is usable. The runner loads that build for the matching release
 instead of installing or building anything in the agent session.
 Use a fresh agent session after setup changes. Older tags can still require dependency downloads; if those are blocked, run the capture locally.
 
@@ -109,4 +109,4 @@ If you have questions or concerns, please contact the maintainers.
 - Enable Copilot cloud agent for this repository. The agent and `.github/workflows/copilot-setup-steps.yml` only work once they are on `main`.
 - Add an Actions secret `COPILOT_ASSIGN_TOKEN`: a fine-grained personal access token of a user with a Copilot license, for this repository, with read access to metadata and read/write access to actions, contents, issues and pull requests. Without it, the issue is created unassigned; assign it to Copilot and pick the `release-sync` agent by hand.
 - Copilot runs screenshots on localhost. Once the local runner is confirmed in Copilot, retire the old staging URLs and credentials under **Settings > Secrets and variables > Agents** and remove the staging hosts from the custom allowlist if no other workflow uses them.
-- Optional for French UI labels: add `LOKALISE_PROJECT_ID` (variable) and a read-only `LOKALISE_API_TOKEN` (secret) under **Settings > Secrets and variables > Agents**. Allow only the required Lokalise download hosts under **Settings > Copilot > Internet access** if blocked. -->
+- Optional for French UI labels: add `LOKALISE_PROJECT_ID` (variable) and a read-only `LOKALISE_API_TOKEN` (secret) under **Settings > Secrets and variables > Agents**. They are used during setup, before the firewall starts, so no Lokalise hosts need to be allowed. -->

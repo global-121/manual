@@ -118,7 +118,6 @@ wait_for() {
 }
 
 portal=http://localhost:8088
-portal_dir=$platform/interfaces/portal
 translated=$NG_DOWNLOAD_TRANSLATIONS_AT_BUILD
 started=true
 if $prepare; then
@@ -130,10 +129,7 @@ if $prepare; then
     api_image=$(docker image inspect --format '{{.Id}}' "$project-121-service")
     mock_image=$(docker image inspect --format '{{.Id}}' "$project-mock-service")
     docker image save "$api_image" "$mock_image" | gzip -1 > "$bundle/services.tar.gz"
-    # The portal compiles against the API's types, so a rebuild needs its dependencies too.
-    "${compose[@]}" exec -T portal tar -C /tmp/platform -cf - \
-        interfaces/portal services/121-service/node_modules \
-        | gzip -1 > "$bundle/portal.tar.gz"
+    "${compose[@]}" exec -T portal tar -C /tmp/platform -cf - interfaces/portal | gzip -1 > "$bundle/portal.tar.gz"
     if $translated; then touch "$bundle/translated"; fi
     # Written last: marks the bundle as complete.
     printf '%s\n' "$api_image" "$mock_image" > "$bundle/images"
@@ -150,9 +146,9 @@ if [[ -n $bundle && -f $bundle/images ]]; then
     tar -xzf "$bundle/portal.tar.gz" -C "$platform"
     if [[ -f $bundle/translated ]]; then
         translated=true
-    elif $translated; then
-        echo "The prepared portal has no translations; rebuilding it with Lokalise."
-        rm -rf -- "$portal_dir/www" "$portal_dir"/src/locale/messages.*.xlf
+    else
+        translated=false
+        echo "The prepared portal has no Lokalise translations; French UI labels cannot be verified."
     fi
 fi
 "${compose[@]}" up --detach "$build" --quiet-pull --wait --wait-timeout 300 \
