@@ -1,0 +1,55 @@
+services:
+  121db:
+    container_name: !reset null
+    ports: !reset []
+  121-redis:
+    container_name: !reset null
+    ports: !reset []
+  mock-service:
+    container_name: !reset null
+    ports: !reset []
+  121-service:
+    container_name: !reset null
+    ports: !override ["127.0.0.1:3000:3000"]
+    environment:
+      USE_SSO_AZURE_ENTRA: "false"
+      RESET_SECRET: ${SCREENSHOTS_RESET_SECRET:?}
+  azurite:
+    container_name: !reset null
+    ports: !reset []
+    volumes: !reset []
+  mailpit:
+    container_name: !reset null
+    ports: !reset []
+
+  portal:
+    image: node:${SCREENSHOTS_NODE_VERSION:?}
+    user: node
+    working_dir: /tmp
+    volumes:
+      - ../:/source:ro
+    ports:
+      - "127.0.0.1:8088:8088"
+    environment:
+      NG_PRODUCTION: "true"
+      NG_URL_121_SERVICE_API: http://localhost:3000/api
+      USE_SSO_AZURE_ENTRA: "false"
+      NG_DOWNLOAD_TRANSLATIONS_AT_BUILD: ${NG_DOWNLOAD_TRANSLATIONS_AT_BUILD:-false}
+      LOKALISE_PROJECT_ID: ${LOKALISE_PROJECT_ID:-}
+      LOKALISE_API_TOKEN: ${LOKALISE_API_TOKEN:-}
+    command:
+      - sh
+      - -ec
+      - |
+        cp -R /source /tmp/platform
+        cd /tmp/platform/interfaces/portal
+        (
+          unset LOKALISE_PROJECT_ID LOKALISE_API_TOKEN
+          if ! npm ci; then
+            echo "Portal dependency installation failed; retrying once." >&2
+            npm ci
+          fi
+        )
+        npm run build:production
+        unset LOKALISE_PROJECT_ID LOKALISE_API_TOKEN
+        exec ./node_modules/.bin/swa start ./www --host 0.0.0.0 --port 8088
