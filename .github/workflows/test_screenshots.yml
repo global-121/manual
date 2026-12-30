@@ -1,0 +1,46 @@
+name: 'Test: local screenshots'
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 121 Platform release tag to test
+        default: v26.12-2
+  pull_request:
+    paths:
+      - 'screenshots/**'
+      - '.github/workflows/test_screenshots.yml'
+      - 'pyproject.toml'
+      - 'uv.lock'
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+      - run: |
+          bash -n screenshots/run-local.sh
+          uv sync --locked --group screenshots
+          uv run python -m playwright install --with-deps chromium
+      - name: Capture login, registrations and payment approval
+        env:
+          PLATFORM_TAG: ${{ inputs.tag || 'v26.12-2' }}
+        run: |
+          bash screenshots/run-local.sh "$PLATFORM_TAG" \
+            --only LoginPage.png --only RegistrationsPage.png \
+            --only PaymentsPage.png --only ApprovePaymentFinal.png
+          for image in LoginPage RegistrationsPage PaymentsPage ApprovePaymentFinal; do
+            test -s "screenshots/output/$image.png"
+          done
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: screenshot-smoke-test
+          path: screenshots/output/*.png

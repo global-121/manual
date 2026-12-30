@@ -8,6 +8,7 @@ import logging
 import os
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from playwright.sync_api import Error as PlaywrightError
 from playwright.sync_api import Page, sync_playwright
@@ -53,6 +54,11 @@ def main() -> int:
         action="store_true",
         help=f"create/update the '{PROGRAM_TITLE}' demo program (writes to the target environment)",
     )
+    ap.add_argument(
+        "--local-fixture",
+        action="store_true",
+        help="give the synthetic admin the Development Admin role on a newly seeded local program",
+    )
     ap.add_argument("--headed", action="store_true")
     ap.add_argument(
         "--ignore-https-errors",
@@ -70,6 +76,14 @@ def main() -> int:
         return 0
     if not (args.portal_url and args.api_url):
         ap.error("set PORTAL_URL_121 and API_URL_121 (or pass --portal-url/--api-url)")
+    if args.local_fixture and (
+        not args.seed
+        or any(
+            urlsplit(url).hostname not in ("localhost", "127.0.0.1", "::1")
+            for url in (args.portal_url, args.api_url)
+        )
+    ):
+        ap.error("--local-fixture requires --seed and loopback portal and API URLs")
     username, password = os.environ.get("USERNAME_121"), os.environ.get("PASSWORD_121")
     if not (username and password):
         ap.error("set USERNAME_121 and PASSWORD_121")
@@ -105,7 +119,7 @@ def main() -> int:
                 approver = portal.api_login(
                     p, os.environ["APPROVER_USERNAME_121"], os.environ["APPROVER_PASSWORD_121"]
                 )
-            seed(portal, approver)
+            seed(portal, approver, local_fixture=args.local_fixture)
         else:
             portal.program_id = portal.find_program()
             if portal.program_id is None:
