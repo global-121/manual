@@ -4,6 +4,7 @@ Every run converges to the same state; nothing is created twice.
 """
 
 import logging
+import os
 from datetime import UTC, datetime
 
 from playwright.sync_api import APIRequestContext
@@ -197,6 +198,8 @@ def seed(portal: Portal, approver: APIRequestContext | None, *, local_fixture: b
         _approval_threshold(portal, approver)
         _payments(portal, approver)
     _reconciliation(portal)
+    if local_fixture:
+        portal.login(os.environ["USERNAME_121"], os.environ["PASSWORD_121"])
     return pid
 
 
