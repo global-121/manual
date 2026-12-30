@@ -38,7 +38,7 @@ jobs:
           bash -n screenshots/run-local.sh
           uv sync --locked --group screenshots
           uv run python -m playwright install --with-deps chromium
-      - name: Prepare tagged service images
+      - name: Prepare tagged platform build
         run: |
           export SCREENSHOTS_PREBUILT_DIR="$RUNNER_TEMP/121-screenshot-images"
           bash screenshots/run-local.sh "$PLATFORM_TAG" --prepare
@@ -46,10 +46,12 @@ jobs:
       - name: Capture login, registrations and payment approval
         shell: bash
         run: |
+          # Like Copilot's firewall: containers must not need the internet after preparation.
+          sudo iptables -I DOCKER-USER -o "$(ip route show default | awk '{print $5; exit}')" -j REJECT
           bash screenshots/run-local.sh "$PLATFORM_TAG" \
             --only LoginPage.png --only RegistrationsPage.png \
             --only PaymentsPage.png --only ApprovePaymentFinal.png | tee "$RUNNER_TEMP/screenshot-smoke.log"
-          grep -Fx "Loading prepared service images for $PLATFORM_TAG" "$RUNNER_TEMP/screenshot-smoke.log"
+          grep -Fx "Loading prepared 121 Platform build for $PLATFORM_TAG" "$RUNNER_TEMP/screenshot-smoke.log"
           for image in LoginPage RegistrationsPage PaymentsPage ApprovePaymentFinal; do
             test -s "screenshots/output/$image.png"
           done
