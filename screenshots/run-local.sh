@@ -3,10 +3,16 @@ set -euo pipefail
 
 tag=${1:-}
 if [[ ! $tag =~ ^v[0-9]+\.[0-9]+-[0-9]+$ ]]; then
-    echo "Usage: bash screenshots/run-local.sh vYY.MM-N [--only NAME ...]" >&2
+    echo "Usage: bash screenshots/run-local.sh vYY.MM-N [--prepare | --only NAME ...]" >&2
     exit 2
 fi
 shift
+prepare=false
+if [[ $# == 1 && $1 == --prepare ]]; then
+    prepare=true
+    shift
+    unset LOKALISE_PROJECT_ID LOKALISE_API_TOKEN
+fi
 selectors=("$@")
 while (( $# )); do
     if [[ $1 != --only || -z ${2:-} || $2 == -* ]]; then
@@ -19,7 +25,9 @@ if [[ -n ${LOKALISE_PROJECT_ID:-} && -n ${LOKALISE_API_TOKEN:-} ]]; then
     export NG_DOWNLOAD_TRANSLATIONS_AT_BUILD=true
 else
     export NG_DOWNLOAD_TRANSLATIONS_AT_BUILD=false
-    echo "No Lokalise credentials configured; French UI labels cannot be verified."
+    if ! $prepare; then
+        echo "No Lokalise credentials configured; French UI labels cannot be verified."
+    fi
 fi
 docker info --format '{{.OSType}}' >/dev/null
 
@@ -81,6 +89,10 @@ export SCREENSHOTS_RESET_SECRET
 export GLOBAL_121_VERSION=$tag
 
 started=true
+if $prepare; then
+    "${compose[@]}" build 121-service
+    exit 0
+fi
 "${compose[@]}" up --detach --build --quiet-pull --wait --wait-timeout 300 \
     121db 121-redis mailpit azurite mock-service 121-service
 api=http://localhost:3000

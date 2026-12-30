@@ -63,6 +63,9 @@ Leave out `--only` to run all scenarios. The runner needs ports 3000 and 8088 fr
 uses synthetic accounts and mock integrations, creates the "Multipurpose cash" demo program, then removes its containers and volumes.
 Review the images in `screenshots/output/` before replacing any existing images. GIFs and images without scenarios still need manual capture.
 
+Copilot's setup workflow warms Docker's API build cache for the latest 121 release, including the locked SheetJS dependency.
+Use a fresh agent session after setup changes. Older tags can still require dependency downloads; if those are blocked, run the capture locally.
+
 **French UI labels:** optionally supply `LOKALISE_PROJECT_ID` and a read-only `LOKALISE_API_TOKEN` in the environment.
 The runner downloads current translations for the tagged build and copies the French XLIFF to `screenshots/output/messages.<tag>.fr.xlf`.
 This is not a historical snapshot of what shipped with the release. Without credentials, English capture still works,
