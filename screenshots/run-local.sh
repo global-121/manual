@@ -76,7 +76,6 @@ cp "$platform/services/.env.example" "$platform/services/.env"
 cp "$platform/interfaces/portal/.env.example" "$platform/interfaces/portal/.env"
 read -r node_version < "$platform/.node-version"
 export SCREENSHOTS_NODE_VERSION=${node_version#v}
-export SCREENSHOTS_UID=$(id -u) SCREENSHOTS_GID=$(id -g)
 SCREENSHOTS_RESET_SECRET=$(openssl rand -hex 32)
 export SCREENSHOTS_RESET_SECRET
 export GLOBAL_121_VERSION=$tag
@@ -115,7 +114,7 @@ wait_for portal "$portal/en-GB/login" 300
 
 if [[ $NG_DOWNLOAD_TRANSLATIONS_AT_BUILD == true ]]; then
     mkdir -p screenshots/output
-    cp "$platform/interfaces/portal/src/locale/messages.fr.xlf" \
+    "${compose[@]}" cp portal:/tmp/platform/interfaces/portal/src/locale/messages.fr.xlf \
         "screenshots/output/messages.$tag.fr.xlf"
 fi
 

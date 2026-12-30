@@ -24,14 +24,13 @@ services:
 
   portal:
     image: node:${SCREENSHOTS_NODE_VERSION:?}
-    user: "${SCREENSHOTS_UID:?}:${SCREENSHOTS_GID:?}"
-    working_dir: /platform/interfaces/portal
+    user: node
+    working_dir: /tmp
     volumes:
-      - ../:/platform
+      - ../:/source:ro
     ports:
       - "127.0.0.1:8088:8088"
     environment:
-      HOME: /tmp
       NG_PRODUCTION: "true"
       NG_URL_121_SERVICE_API: http://localhost:3000/api
       USE_SSO_AZURE_ENTRA: "false"
@@ -42,6 +41,8 @@ services:
       - sh
       - -ec
       - |
+        cp -R /source /tmp/platform
+        cd /tmp/platform/interfaces/portal
         (
           unset LOKALISE_PROJECT_ID LOKALISE_API_TOKEN
           if ! npm ci; then
